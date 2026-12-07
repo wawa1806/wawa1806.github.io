@@ -2,6 +2,7 @@
 // Página de inicio. La usan src/pages/index.astro (es) y src/pages/en/index.astro (en).
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ReadingCover from '../components/ReadingCover.astro';
 import { site, url, useTranslations, type Lang } from '../i18n/ui';
 import { getProjects, getReadings } from '../lib/content';
 
@@ -47,9 +48,12 @@ const current = (await getReadings()).filter((r) => r.data.status === 'actual');
       {
         current.map((r) => (
           <li>
-            <span class="tag">{t(`reading.kind.${r.data.kind}`)}</span>
-            <strong>{r.data.title}</strong>
-            <span class="muted">· {r.data.author}</span>
+            <ReadingCover reading={r} width={64} />
+            <div>
+              <span class="tag">{t(`reading.kind.${r.data.kind}`)}</span>
+              <p class="now-title">{r.data.title}</p>
+              <p class="muted now-author">{r.data.author}</p>
+            </div>
           </li>
         ))
       }
@@ -109,13 +113,24 @@ const current = (await getReadings()).filter((r) => r.data.status === 'actual');
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem;
   }
 
   .now-list li {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: 1rem;
+  }
+
+  .now-title {
+    margin: 0.35rem 0 0;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .now-author {
+    margin: 0.15rem 0 0;
+    font-size: 0.9rem;
   }
 </style>

@@ -30,15 +30,18 @@ const proyectos = defineCollection({
 // Una lectura = un solo archivo con la nota en ambos idiomas.
 const lecturas = defineCollection({
   loader: glob({ base: './src/content/lecturas', pattern: '*.md' }),
-  schema: z.object({
-    title: z.string(),
-    author: z.string(),
-    kind: z.enum(['libro', 'curso']),
-    status: z.enum(['actual', 'terminado', 'pendiente']),
-    started: z.coerce.date().optional(),
-    url: z.url().optional(),
-    note: z.object({ es: z.string(), en: z.string() }),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      author: z.string(),
+      kind: z.enum(['libro', 'curso']),
+      status: z.enum(['actual', 'terminado', 'pendiente']),
+      started: z.coerce.date().optional(),
+      url: z.url().optional(),
+      // Portada en src/assets/lecturas/. Sin portada se dibuja una tarjeta con el título.
+      cover: image().optional(),
+      note: z.object({ es: z.string(), en: z.string() }),
+    }),
 });
 
 // Páginas de texto libre (Sobre mí, Ahora), una por idioma.

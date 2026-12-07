@@ -75,13 +75,16 @@ kind: libro          # libro | curso
 status: terminado    # actual | terminado | pendiente
 started: 2026-12-10  # opcional, ordena dentro de cada estado
 url: 'https://...'   # opcional
+cover: '../../assets/lecturas/nombre-del-libro.jpg'   # opcional
 note:
   es: 'Qué me dejó en una o dos frases.'
   en: 'What I took from it in one or two sentences.'
 ---
 ```
 
-Aparece solo en "Ahora". Si `status: actual`, también aparece en la página de inicio.
+Para la portada, guarda la imagen en `src/assets/lecturas/`. Una fuente fácil es [Open Library](https://openlibrary.org): busca el libro, abre la portada y descárgala en tamaño grande. Sin `cover`, se dibuja una tarjeta con el título (así se ven los cursos).
+
+Aparece en "Ahora". Si `status: actual`, también aparece en la página de inicio.
 
 ### Agregar un proyecto
 

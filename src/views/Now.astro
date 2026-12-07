@@ -3,6 +3,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ReadingCover from '../components/ReadingCover.astro';
 import { formatDate, useTranslations, type Lang } from '../i18n/ui';
 import { getPage, getProjects, getReadings } from '../lib/content';
 
@@ -43,15 +44,18 @@ const readings = await getReadings();
     {
       readings.map((r) => (
         <li>
-          <div class="reading-head">
-            <span class="badge">{t(`reading.${r.data.kind}.${r.data.status}`)}</span>
-            <span class="tag">{t(`reading.kind.${r.data.kind}`)}</span>
+          <ReadingCover reading={r} width={96} />
+          <div class="reading-body">
+            <div class="reading-head">
+              <span class="badge">{t(`reading.${r.data.kind}.${r.data.status}`)}</span>
+              <span class="tag">{t(`reading.kind.${r.data.kind}`)}</span>
+            </div>
+            <p class="reading-title">
+              {r.data.url ? <a href={r.data.url}>{r.data.title}</a> : r.data.title}
+              <span class="muted"> · {r.data.author}</span>
+            </p>
+            <p class="muted">{r.data.note[lang]}</p>
           </div>
-          <p class="reading-title">
-            {r.data.url ? <a href={r.data.url}>{r.data.title}</a> : r.data.title}
-            <span class="muted"> · {r.data.author}</span>
-          </p>
-          <p class="muted">{r.data.note[lang]}</p>
         </li>
       ))
     }
@@ -75,10 +79,17 @@ const readings = await getReadings();
   }
 
   .readings li {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
     padding: 1.1rem 1.25rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
+  }
+
+  .reading-body {
+    min-width: 0;
   }
 
   .reading-head {

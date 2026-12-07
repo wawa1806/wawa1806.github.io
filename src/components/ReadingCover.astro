@@ -1,0 +1,59 @@
+---
+// Portada de un libro o curso. Si no hay imagen, dibuja una "portada" simple
+// con el título, para que todas las lecturas se vean alineadas.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  reading: CollectionEntry<'lecturas'>;
+  width: number; // ancho en píxeles; el alto sigue la proporción de las portadas de O’Reilly (~1:1,31)
+}
+
+const { reading, width } = Astro.props;
+const { cover, title, kind } = reading.data;
+const height = Math.round(width * 1.31);
+---
+
+{
+  cover ? (
+    <Image
+      class="cover"
+      src={cover}
+      alt=""
+      width={width}
+      height={height}
+      densities={[1, 2]}
+      fit="cover"
+      style={`--w:${width}px; --h:${height}px`}
+    />
+  ) : (
+    <div class:list={['cover', 'placeholder', kind]} style={`--w:${width}px; --h:${height}px`} aria-hidden="true">
+      <span>{title}</span>
+    </div>
+  )
+}
+
+<style>
+  .cover {
+    width: var(--w);
+    height: var(--h);
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.12),
+      0 4px 12px rgb(0 0 0 / 0.1);
+  }
+
+  .placeholder {
+    display: flex;
+    align-items: flex-end;
+    padding: 0.5rem;
+    background: linear-gradient(160deg, var(--accent), #0b4f6c);
+    color: #fff;
+    font-weight: 700;
+    font-size: calc(var(--w) / 8);
+    line-height: 1.15;
+    overflow: hidden;
+  }
+</style>
