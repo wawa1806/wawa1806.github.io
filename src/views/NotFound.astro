@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Base lang={lang} route="home" title={t('404.title')}>
+  <h1>404 · {t('404.title')}</h1>
+  <p class="muted">{t('404.text')}</p>
+  <p><a class="btn btn-primary" href={url(lang, 'home')}>{t('404.back')}</a></p>
+</Base>

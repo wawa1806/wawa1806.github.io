@@ -1,0 +1,121 @@
+---
+// Página de inicio. La usan src/pages/index.astro (es) y src/pages/en/index.astro (en).
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site, url, useTranslations, type Lang } from '../i18n/ui';
+import { getProjects, getReadings } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const featured = (await getProjects(lang)).filter((p) => p.data.featured);
+const current = (await getReadings()).filter((r) => r.data.status === 'actual');
+---
+
+<Base lang={lang} route="home">
+  <section class="hero">
+    <p class="role">{t('home.role')}</p>
+    <h1>{t('home.hello')}</h1>
+    <p class="intro">{t('home.intro')}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={url(lang, 'projects')}>{t('home.cta.projects')}</a>
+      <a class="btn" href={url(lang, 'about')}>{t('home.cta.about')}</a>
+      <a class="plain" href={site.github}>GitHub</a>
+      <a class="plain" href={site.linkedin}>LinkedIn</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>{t('home.featured')}</h2>
+      <a href={url(lang, 'projects')}>{t('home.all')}</a>
+    </div>
+    <div class="grid">
+      {featured.map((project) => <ProjectCard project={project} lang={lang} />)}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>{t('home.now')}</h2>
+      <a href={url(lang, 'now')}>{t('home.now.more')}</a>
+    </div>
+    <ul class="now-list">
+      {
+        current.map((r) => (
+          <li>
+            <span class="tag">{t(`reading.kind.${r.data.kind}`)}</span>
+            <strong>{r.data.title}</strong>
+            <span class="muted">· {r.data.author}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: 2rem 1rem;
+    max-width: var(--prose);
+  }
+
+  .role {
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+  }
+
+  .intro {
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .plain {
+    font-weight: 600;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .section-head h2 {
+    margin: 0 0 1.25rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  .now-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .now-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+</style>

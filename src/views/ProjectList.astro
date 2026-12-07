@@ -1,0 +1,48 @@
+---
+// Listado de proyectos: destacados arriba y el resto en tarjetas compactas.
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { getProjects } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
+const featured = projects.filter((p) => p.data.featured);
+const others = projects.filter((p) => !p.data.featured);
+---
+
+<Base lang={lang} route="projects" title={t('projects.title')}>
+  <h1>{t('projects.title')}</h1>
+  <p class="muted prose-width">{t('projects.intro')}</p>
+
+  <h2>{t('projects.featured')}</h2>
+  <div class="grid">
+    {featured.map((project) => <ProjectCard project={project} lang={lang} />)}
+  </div>
+
+  {
+    others.length > 0 && (
+      <>
+        <h2>{t('projects.others')}</h2>
+        <div class="grid">
+          {others.map((project) => (
+            <ProjectCard project={project} lang={lang} compact />
+          ))}
+        </div>
+      </>
+    )
+  }
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem;
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+// Sobre mí: el texto vive en src/content/paginas/{es,en}/sobre-mi.md
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { type Lang } from '../i18n/ui';
+import { getPage } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const page = await getPage(lang, 'sobre-mi');
+const { Content } = await render(page);
+---
+
+<Base lang={lang} route="about" title={page.data.title} description={page.data.description}>
+  <h1>{page.data.title}</h1>
+  <div class="prose">
+    <Content />
+  </div>
+</Base>

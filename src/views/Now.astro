@@ -1,0 +1,99 @@
+---
+// Ahora: texto libre + proyectos en curso + lecturas y cursos.
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { formatDate, useTranslations, type Lang } from '../i18n/ui';
+import { getPage, getProjects, getReadings } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const page = await getPage(lang, 'ahora');
+const { Content } = await render(page);
+const ongoing = (await getProjects(lang)).filter((p) => p.data.status === 'en-curso');
+const readings = await getReadings();
+---
+
+<Base lang={lang} route="now" title={page.data.title} description={page.data.description}>
+  <h1>{page.data.title}</h1>
+  {page.data.updated && <p class="muted">{t('now.updated')}: {formatDate(page.data.updated, lang)}</p>}
+  <div class="prose">
+    <Content />
+  </div>
+
+  {
+    ongoing.length > 0 && (
+      <>
+        <h2>{t('now.projects')}</h2>
+        <div class="grid">
+          {ongoing.map((project) => (
+            <ProjectCard project={project} lang={lang} compact />
+          ))}
+        </div>
+      </>
+    )
+  }
+
+  <h2>{t('now.reading')}</h2>
+  <ul class="readings">
+    {
+      readings.map((r) => (
+        <li>
+          <div class="reading-head">
+            <span class="badge">{t(`reading.${r.data.kind}.${r.data.status}`)}</span>
+            <span class="tag">{t(`reading.kind.${r.data.kind}`)}</span>
+          </div>
+          <p class="reading-title">
+            {r.data.url ? <a href={r.data.url}>{r.data.title}</a> : r.data.title}
+            <span class="muted"> · {r.data.author}</span>
+          </p>
+          <p class="muted">{r.data.note[lang]}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  .readings {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    max-width: var(--prose);
+  }
+
+  .readings li {
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .reading-head {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .reading-title {
+    margin: 0.5rem 0 0.25rem;
+    font-weight: 600;
+  }
+
+  .readings p.muted {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+</style>

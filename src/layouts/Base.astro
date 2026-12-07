@@ -1,0 +1,257 @@
+---
+// Plantilla común de todas las páginas: <head>, menú, selector de idioma,
+// tema claro/oscuro y pie de página.
+import '../styles/global.css';
+import { languages, site, url, useTranslations, type Lang, type RouteKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title?: string; // sin título = página de inicio
+  description?: string;
+  route: RouteKey; // qué página es, para marcar el menú y saltar al otro idioma
+  slug?: string; // solo en el detalle de un proyecto
+}
+
+const { lang, title, description, route, slug } = Astro.props;
+const t = useTranslations(lang);
+const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${t('home.role')}`;
+const desc = description ?? t('meta.description');
+const canonical = new URL(url(lang, route, slug), Astro.site);
+
+const nav: { key: RouteKey; label: string }[] = [
+  { key: 'projects', label: t('nav.projects') },
+  { key: 'about', label: t('nav.about') },
+  { key: 'now', label: t('nav.now') },
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {
+      (Object.keys(languages) as Lang[]).map((l) => (
+        <link rel="alternate" hreflang={l} href={new URL(url(l, route, slug), Astro.site)} />
+      ))
+    }
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <!-- Aplica el tema guardado antes de pintar la página, para evitar un parpadeo. -->
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('nav.skip')}</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={url(lang, 'home')}>{site.name}</a>
+        <nav aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={url(lang, item.key)} aria-current={item.key === route ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a
+            class="lang-switch"
+            href={url(otherLang, route, slug)}
+            hreflang={otherLang}
+            lang={otherLang}
+            title={t('lang.switch')}
+          >
+            {otherLang.toUpperCase()}
+          </a>
+          <button class="theme-toggle" type="button" aria-label={t('theme.toggle')} title={t('theme.toggle')}>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
+              ><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path
+                d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"></path></svg
+            >
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
+              ><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linejoin="round"></path></svg
+            >
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© {new Date().getFullYear()} {site.name}</span>
+        <span class="footer-links">
+          <a href={site.github}>GitHub</a>
+          <a href={site.linkedin}>LinkedIn</a>
+          <a href="https://github.com/wawa1806/wawa1806.github.io">{t('footer.built')}</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      // Botón de tema: alterna claro/oscuro y recuerda la elección.
+      const button = document.querySelector('.theme-toggle');
+      button?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        localStorage.setItem('theme', next);
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 3.75rem;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--text);
+  }
+
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .lang-switch,
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    height: 2.1rem;
+    min-width: 2.1rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: 600 0.8rem var(--font);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .lang-switch:hover,
+  .theme-toggle:hover {
+    border-color: var(--accent);
+  }
+
+  /* En tema oscuro se muestra el sol (para volver a claro) y viceversa. */
+  .icon-sun {
+    display: none;
+  }
+  :global([data-theme='dark']) .icon-sun {
+    display: block;
+  }
+  :global([data-theme='dark']) .icon-moon {
+    display: none;
+  }
+
+  main {
+    padding-block: 2.5rem 4rem;
+    min-height: 70vh;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-block: 1.5rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+  }
+
+  @media (max-width: 640px) {
+    .header-inner {
+      gap: 0.75rem;
+      padding-block: 0.6rem;
+    }
+    nav {
+      order: 3;
+      width: 100%;
+    }
+  }
+</style>

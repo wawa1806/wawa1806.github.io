@@ -1,0 +1,139 @@
+---
+// Página de un proyecto: encabezado con métricas y enlaces, imagen y el caso en Markdown.
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { formatDate, splitId, url, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<'proyectos'>;
+}
+
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+const { title, summary, date, status, stack, metrics, repo, links, cover, coverAlt } = project.data;
+const { slug } = splitId(project.id);
+const { Content } = await render(project);
+---
+
+<Base lang={lang} route="projects" slug={slug} title={title} description={summary}>
+  <article>
+    <a class="back" href={url(lang, 'projects')}>{t('project.back')}</a>
+
+    <header class="prose-width">
+      <div class="meta">
+        <span class="muted">{formatDate(date, lang)}</span>
+        <span class="badge">{t(`project.status.${status}`)}</span>
+      </div>
+      <h1>{title}</h1>
+      <p class="summary">{summary}</p>
+      <div class="links">
+        {repo ? <a class="btn" href={repo}>{t('project.repo')}</a> : <span class="muted">{t('project.private')}</span>}
+        {links.map((l) => <a class="btn" href={l.url}>{l.label}</a>)}
+      </div>
+    </header>
+
+    {
+      metrics.length > 0 && (
+        <dl class="metrics">
+          {metrics.map((m) => (
+            <div>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    {
+      cover && (
+        <figure>
+          <Image src={cover} alt={coverAlt ?? ''} widths={[640, 1024, 1400]} sizes="(max-width: 1100px) 100vw, 1100px" />
+        </figure>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <h2 class="stack-title">{t('project.stack')}</h2>
+    <ul class="tags">
+      {stack.map((s) => <li class="tag">{s}</li>)}
+    </ul>
+  </article>
+</Base>
+
+<style>
+  .back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .summary {
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.75rem;
+    margin: 2rem 0;
+  }
+
+  .metrics div {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+  }
+
+  .metrics dd {
+    margin: 0;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--accent);
+  }
+
+  .metrics dt {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  figure {
+    margin: 0 0 2rem;
+  }
+
+  figure :global(img) {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  .stack-title {
+    font-size: 1rem;
+    margin-top: 3rem;
+  }
+</style>

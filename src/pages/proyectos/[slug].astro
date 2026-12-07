@@ -1,0 +1,18 @@
+---
+// Ruta dinámica: genera una página por cada proyecto en español que tenga caso escrito.
+import ProjectDetail from '../../views/ProjectDetail.astro';
+import { splitId } from '../../i18n/ui';
+import { getProjects, hasCaseStudy } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = (await getProjects('es')).filter(hasCaseStudy);
+  return projects.map((project) => ({
+    params: { slug: splitId(project.id).slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectDetail lang="es" project={project} />
