@@ -2,7 +2,7 @@
 // Ahora: texto libre + proyectos en curso + lecturas y cursos.
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectRow from '../components/ProjectRow.astro';
 import ReadingCover from '../components/ReadingCover.astro';
 import { formatDate, useTranslations, type Lang } from '../i18n/ui';
 import { getPage, getProjects, getReadings } from '../lib/content';
@@ -20,76 +20,75 @@ const readings = await getReadings();
 ---
 
 <Base lang={lang} route="now" title={page.data.title} description={page.data.description}>
-  <h1>{page.data.title}</h1>
-  {page.data.updated && <p class="muted">{t('now.updated')}: {formatDate(page.data.updated, lang)}</p>}
-  <div class="prose">
-    <Content />
-  </div>
+  <div class="container page">
+    <header class="page-head">
+      <p class="eyebrow">
+        {page.data.updated ? `${t('now.updated')}: ${formatDate(page.data.updated, lang)}` : t('nav.now')}
+      </p>
+      <h1>{page.data.title}</h1>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
 
-  {
-    ongoing.length > 0 && (
-      <>
-        <h2>{t('now.projects')}</h2>
-        <div class="grid">
-          {ongoing.map((project) => (
-            <ProjectCard project={project} lang={lang} compact />
-          ))}
-        </div>
-      </>
-    )
-  }
-
-  <h2>{t('now.reading')}</h2>
-  <ul class="readings">
     {
-      readings.map((r) => (
-        <li>
-          <ReadingCover reading={r} width={96} />
-          <div class="reading-body">
-            <div class="reading-head">
-              <span class="badge">{t(`reading.${r.data.kind}.${r.data.status}`)}</span>
-              <span class="tag">{t(`reading.kind.${r.data.kind}`)}</span>
-            </div>
-            <p class="reading-title">
-              {r.data.url ? <a href={r.data.url}>{r.data.title}</a> : r.data.title}
-              <span class="muted"> · {r.data.author}</span>
-            </p>
-            <p class="muted">{r.data.note[lang]}</p>
-          </div>
-        </li>
-      ))
+      ongoing.length > 0 && (
+        <>
+          <h2 class="eyebrow list-title">{t('now.projects')}</h2>
+          <hr class="divider" />
+          {ongoing.map((project, i) => (
+            <ProjectRow project={project} lang={lang} index={i + 1} compact />
+          ))}
+        </>
+      )
     }
-  </ul>
+
+    <h2 class="eyebrow list-title">{t('now.reading')}</h2>
+    <hr class="divider" />
+    <ul class="readings">
+      {
+        readings.map((r) => (
+          <li>
+            <ReadingCover reading={r} width={96} />
+            <div class="reading-body">
+              <div class="reading-head">
+                <span class="badge">{t(`reading.${r.data.kind}.${r.data.status}`)}</span>
+                <span class="tag">{t(`reading.kind.${r.data.kind}`)}</span>
+              </div>
+              <h3>{r.data.url ? <a href={r.data.url}>{r.data.title}</a> : r.data.title}</h3>
+              <p class="author">{r.data.author}</p>
+              <p class="note">{r.data.note[lang]}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </Base>
 
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: 1.25rem;
+  .list-title {
+    margin: 3rem 0 0.75rem;
+    font-weight: 400;
   }
 
   .readings {
     list-style: none;
     padding: 0;
     margin: 0;
-    display: grid;
-    gap: 1rem;
-    max-width: var(--prose);
   }
 
   .readings li {
     display: flex;
-    gap: 1.25rem;
+    gap: 1.5rem;
     align-items: flex-start;
-    padding: 1.1rem 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    padding-block: 21px;
+    border-bottom: 1px solid var(--border);
   }
 
   .reading-body {
     min-width: 0;
+    max-width: 630px;
   }
 
   .reading-head {
@@ -98,13 +97,30 @@ const readings = await getReadings();
     align-items: center;
   }
 
-  .reading-title {
-    margin: 0.5rem 0 0.25rem;
-    font-weight: 600;
+  h3 {
+    margin: 0.6rem 0 0;
+    font-size: 1.25rem;
   }
 
-  .readings p.muted {
+  h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    color: var(--accent);
+  }
+
+  .author {
+    margin: 0.15rem 0 0.4rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .note {
     margin: 0;
-    font-size: 0.95rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 23px;
   }
 </style>

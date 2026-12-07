@@ -1,11 +1,13 @@
 ---
 title: 'Predicción de enfermedad cardíaca sin perder enfermos'
+category: 'ML clásico · Salud'
 summary: 'Clasificación con scikit-learn sobre 918 pacientes. El foco está en la calidad de los datos, en elegir el umbral para un uso de screening y en detectar un posible atajo del modelo.'
 date: 2026-11-24
 status: terminado
 featured: true
 order: 4
 stack: ['Python', 'pandas', 'scikit-learn', 'matplotlib', 'uv']
+figure: '../../../assets/diagramas/enfermedad-cardiaca.svg'
 repo: 'https://github.com/wawa1806/ML-heart-failure'
 cover: '../../../assets/proyectos/heart-tasa-categoricas.png'
 coverAlt: 'Tasa de enfermedad cardíaca por categoría de seis variables (sexo, tipo de dolor torácico, glicemia en ayunas, ECG en reposo, angina de ejercicio y pendiente del ST), comparada con la tasa global de 55 %.'

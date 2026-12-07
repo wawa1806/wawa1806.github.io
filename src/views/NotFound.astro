@@ -11,7 +11,12 @@ const t = useTranslations(lang);
 ---
 
 <Base lang={lang} route="home" title={t('404.title')}>
-  <h1>404 · {t('404.title')}</h1>
-  <p class="muted">{t('404.text')}</p>
-  <p><a class="btn btn-primary" href={url(lang, 'home')}>{t('404.back')}</a></p>
+  <div class="container page">
+    <header class="page-head">
+      <p class="eyebrow">404</p>
+      <h1>{t('404.title')}</h1>
+      <p>{t('404.text')}</p>
+    </header>
+    <a class="btn btn-primary" href={url(lang, 'home')}>{t('404.back')}</a>
+  </div>
 </Base>

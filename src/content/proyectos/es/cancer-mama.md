@@ -1,5 +1,6 @@
 ---
 title: 'Clasificación de cáncer de mama (Wisconsin Diagnostic)'
+category: 'ML clásico · Salud'
 summary: 'Clasificador maligno/benigno sobre 569 muestras de aspiración con aguja fina, con un pipeline de scikit-learn que evita fuga de datos y prioriza el recall de la clase maligna.'
 date: 2025-12-01
 status: terminado

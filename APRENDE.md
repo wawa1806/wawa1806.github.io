@@ -24,7 +24,8 @@ src/
   i18n/ui.ts              Textos de menús y botones en ambos idiomas + URLs de cada página
   lib/content.ts          Funciones que leen y ordenan el contenido
   layouts/Base.astro      Molde común: <head>, menú, selector de idioma, tema, pie
-  components/             Piezas reutilizables (tarjeta de proyecto)
+  components/             Piezas reutilizables (fila de proyecto, portada de lectura)
+  assets/diagramas/       Diagramas SVG de 276×145 de cada proyecto destacado
   views/                  Moldes de cada tipo de página, reciben `lang`
   pages/                  Rutas: cada archivo aquí es una URL
   assets/                 Imágenes que Astro optimiza (las convierte a WebP)
@@ -92,7 +93,9 @@ Aparece en "Ahora". Si `status: actual`, también aparece en la página de inici
 2. Copia el encabezado de un proyecto existente y ajusta los campos.
 3. Si escribes texto debajo del encabezado, el proyecto tiene página propia. Si lo dejas vacío, la tarjeta lleva directo al repositorio.
 4. `featured: true` lo muestra en el inicio; `order` define la posición (menor = más arriba).
-5. Para una imagen, ponla en `src/assets/proyectos/` y en el encabezado escribe `cover: '../../../assets/proyectos/archivo.png'` y `coverAlt: 'descripción'`.
+5. `category: 'LLMs · Fine-tuning'` es la etiqueta azul sobre el título. Si no la pones, se muestra la fecha.
+6. `figure: '../../../assets/diagramas/mi-proyecto.svg'` es el diagrama de la fila (276×145). Copia uno de los existentes y edítalo: fondo `#E9EEFC`, grilla `#CDD7F2` y azul `#2345D6`, como en el diseño de Figma.
+7. Para una imagen grande dentro del caso, ponla en `src/assets/proyectos/` y en el encabezado escribe `cover: '../../../assets/proyectos/archivo.png'` y `coverAlt: 'descripción'`.
 
 ### Actualizar la página "Ahora"
 

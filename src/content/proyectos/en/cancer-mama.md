@@ -1,5 +1,6 @@
 ---
 title: 'Breast cancer classification (Wisconsin Diagnostic)'
+category: 'Classic ML · Healthcare'
 summary: 'A malignant/benign classifier on 569 fine-needle aspiration samples, with a leakage-safe scikit-learn pipeline that prioritizes recall for the malignant class.'
 date: 2025-12-01
 status: terminado

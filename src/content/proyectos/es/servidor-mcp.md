@@ -1,11 +1,13 @@
 ---
 title: 'Servidor MCP con confirmación humana para operaciones bancarias simuladas'
+category: 'Agentes de IA · MCP'
 summary: 'Servidor Model Context Protocol en Python que deja a un agente de IA consultar saldos y transferir dinero entre cuentas ficticias, pero solo después de que una persona lo confirma.'
 date: 2026-10-15
 status: terminado
 featured: true
 order: 2
 stack: ['Python', 'MCP SDK', 'pytest', 'anyio', 'uv']
+figure: '../../../assets/diagramas/servidor-mcp.svg'
 repo: 'https://github.com/wawa1806/AprenderMCP'
 metrics:
   - value: '15'

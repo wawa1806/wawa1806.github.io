@@ -12,26 +12,38 @@ interface Props {
 
 const { lang, project } = Astro.props;
 const t = useTranslations(lang);
-const { title, summary, date, status, stack, metrics, repo, links, cover, coverAlt } = project.data;
+const { title, category, summary, date, status, stack, metrics, repo, links, cover, coverAlt, figure } =
+  project.data;
 const { slug } = splitId(project.id);
 const { Content } = await render(project);
 ---
 
 <Base lang={lang} route="projects" slug={slug} title={title} description={summary}>
-  <article>
+  <article class="container page">
     <a class="back" href={url(lang, 'projects')}>{t('project.back')}</a>
 
-    <header class="prose-width">
-      <div class="meta">
-        <span class="muted">{formatDate(date, lang)}</span>
-        <span class="badge">{t(`project.status.${status}`)}</span>
+    <header class="head">
+      <div class="head-text">
+        <p class="eyebrow">
+          {category ?? t('projects.title')} · {formatDate(date, lang)}
+          {status === 'en-curso' && ` · ${t('project.status.en-curso')}`}
+        </p>
+        <h1>{title}</h1>
+        <p class="summary">{summary}</p>
+        <div class="links">
+          {
+            repo ? (
+              <a class="btn btn-primary" href={repo}>
+                {t('project.repo')} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <span class="eyebrow private">{t('project.private')}</span>
+            )
+          }
+          {links.map((l) => <a class="btn" href={l.url}>{l.label} ↗</a>)}
+        </div>
       </div>
-      <h1>{title}</h1>
-      <p class="summary">{summary}</p>
-      <div class="links">
-        {repo ? <a class="btn" href={repo}>{t('project.repo')}</a> : <span class="muted">{t('project.private')}</span>}
-        {links.map((l) => <a class="btn" href={l.url}>{l.label}</a>)}
-      </div>
+      {figure && <Image class="figure" src={figure} alt="" width={276} height={145} densities={[1, 2]} />}
     </header>
 
     {
@@ -49,7 +61,7 @@ const { Content } = await render(project);
 
     {
       cover && (
-        <figure>
+        <figure class="cover">
           <Image src={cover} alt={coverAlt ?? ''} widths={[640, 1024, 1400]} sizes="(max-width: 1100px) 100vw, 1100px" />
         </figure>
       )
@@ -59,7 +71,7 @@ const { Content } = await render(project);
       <Content />
     </div>
 
-    <h2 class="stack-title">{t('project.stack')}</h2>
+    <h2 class="eyebrow stack-title">{t('project.stack')}</h2>
     <ul class="tags">
       {stack.map((s) => <li class="tag">{s}</li>)}
     </ul>
@@ -69,20 +81,35 @@ const { Content } = await render(project);
 <style>
   .back {
     display: inline-block;
-    margin-bottom: 1.5rem;
-    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
   }
 
-  .meta {
+  .head {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 3rem;
+  }
+
+  .head-text {
+    max-width: var(--prose);
+  }
+
+  .head .eyebrow {
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
   }
 
   .summary {
-    font-size: 1.15rem;
+    margin: 0;
+    font-size: 1.1875rem;
+    line-height: 30px;
     color: var(--muted);
   }
 
@@ -91,49 +118,70 @@ const { Content } = await render(project);
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
-    margin-top: 1rem;
+    margin-top: 1.5rem;
   }
 
+  .private {
+    color: var(--muted);
+  }
+
+  .head :global(.figure) {
+    flex-shrink: 0;
+    width: 276px;
+    height: 145px;
+  }
+
+  /* Métricas: celdas separadas por líneas, como la lista de áreas del diseño */
   .metrics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    gap: 0.75rem;
-    margin: 2rem 0;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    margin: 2.5rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
   }
 
   .metrics div {
     display: flex;
     flex-direction: column-reverse;
-    padding: 0.9rem 1rem;
-    border-radius: var(--radius);
-    background: var(--accent-soft);
+    gap: 0.35rem;
+    padding: 1.1rem 1.25rem 1.1rem 0;
   }
 
   .metrics dd {
     margin: 0;
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: 1.35rem;
+    font-weight: 600;
+    font-size: 1.75rem;
+    letter-spacing: -0.03em;
     color: var(--accent);
   }
 
+  /* Sin mayúsculas: "κ" se convertiría en "Κ" y se leería como una K. */
   .metrics dt {
-    font-size: 0.85rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
     color: var(--muted);
   }
 
-  figure {
-    margin: 0 0 2rem;
+  .cover {
+    margin: 0 0 2.5rem;
   }
 
-  figure :global(img) {
+  .cover :global(img) {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: #fff;
   }
 
   .stack-title {
-    font-size: 1rem;
-    margin-top: 3rem;
+    margin: 3rem 0 0.75rem;
+    font-weight: 400;
+  }
+
+  @media (max-width: 860px) {
+    .head {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
   }
 </style>

@@ -1,11 +1,13 @@
 ---
 title: 'MCP server with human confirmation for simulated banking operations'
+category: 'AI agents · MCP'
 summary: 'A Model Context Protocol server in Python that lets an AI agent check balances and transfer money between fictitious accounts, but only after a person confirms.'
 date: 2026-10-15
 status: terminado
 featured: true
 order: 2
 stack: ['Python', 'MCP SDK', 'pytest', 'anyio', 'uv']
+figure: '../../../assets/diagramas/servidor-mcp.svg'
 repo: 'https://github.com/wawa1806/AprenderMCP'
 metrics:
   - value: '15'

@@ -1,7 +1,7 @@
 ---
-// Listado de proyectos: destacados arriba y el resto en tarjetas compactas.
+// Listado de proyectos: destacados con diagrama y el resto en filas compactas.
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectRow from '../components/ProjectRow.astro';
 import { useTranslations, type Lang } from '../i18n/ui';
 import { getProjects } from '../lib/content';
 
@@ -17,32 +17,34 @@ const others = projects.filter((p) => !p.data.featured);
 ---
 
 <Base lang={lang} route="projects" title={t('projects.title')}>
-  <h1>{t('projects.title')}</h1>
-  <p class="muted prose-width">{t('projects.intro')}</p>
+  <div class="container page">
+    <header class="page-head">
+      <p class="eyebrow">{t('home.projects.eyebrow')}</p>
+      <h1>{t('projects.title')}</h1>
+      <p>{t('projects.intro')}</p>
+    </header>
 
-  <h2>{t('projects.featured')}</h2>
-  <div class="grid">
-    {featured.map((project) => <ProjectCard project={project} lang={lang} />)}
-  </div>
+    <h2 class="eyebrow list-title">{t('projects.featured')}</h2>
+    <hr class="divider" />
+    {featured.map((project, i) => <ProjectRow project={project} lang={lang} index={i + 1} />)}
 
-  {
-    others.length > 0 && (
-      <>
-        <h2>{t('projects.others')}</h2>
-        <div class="grid">
-          {others.map((project) => (
-            <ProjectCard project={project} lang={lang} compact />
+    {
+      others.length > 0 && (
+        <>
+          <h2 class="eyebrow list-title">{t('projects.others')}</h2>
+          <hr class="divider" />
+          {others.map((project, i) => (
+            <ProjectRow project={project} lang={lang} index={featured.length + i + 1} compact />
           ))}
-        </div>
-      </>
-    )
-  }
+        </>
+      )
+    }
+  </div>
 </Base>
 
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: 1.25rem;
+  .list-title {
+    margin: 3rem 0 0.75rem;
+    font-weight: 400;
   }
 </style>

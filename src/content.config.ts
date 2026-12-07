@@ -13,6 +13,7 @@ const proyectos = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      category: z.string().optional(), // etiqueta corta sobre el título: "LLMs · Fine-tuning"
       summary: z.string(), // una o dos frases para la tarjeta
       date: z.coerce.date(), // fecha de término (o de inicio si está en curso)
       status: z.enum(['terminado', 'en-curso']),
@@ -22,7 +23,8 @@ const proyectos = defineCollection({
       metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
       repo: z.url().optional(),
       links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
-      cover: image().optional(), // imagen local, Astro la optimiza
+      figure: image().optional(), // diagrama de la fila (276×145), en src/assets/diagramas/
+      cover: image().optional(), // imagen grande del caso, Astro la optimiza
       coverAlt: z.string().optional(),
     }),
 });

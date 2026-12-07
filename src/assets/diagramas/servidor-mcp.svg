@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="145" viewBox="0 0 276 145" fill="none">
+<rect width="276" height="145" fill="#E9EEFC"/>
+<path opacity="0.72" d="M24 27H252M24 57H252M24 87H252M24 117H252M42 17V127M82 17V127M122 17V127M162 17V127M202 17V127M242 17V127" stroke="#CDD7F2"/>
+<circle cx="62" cy="72" r="20" fill="#C8D6FE" stroke="#2345D6" stroke-width="2"/>
+<circle cx="62" cy="72" r="6" fill="#2345D6"/>
+<rect x="113" y="50" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#2345D6" stroke-width="2"/>
+<path d="M123 63H153M123 72H153M123 81H143" stroke="#98A9E4" stroke-width="2" stroke-linecap="round"/>
+<circle cx="214" cy="72" r="20" fill="#2345D6"/>
+<path d="M205 72L211 78L223 66" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 66H107M101 61L107 66L101 71" stroke="#2345D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M169 66H190M184 61L190 66L184 71" stroke="#2345D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 80H169M175 75L169 80L175 85" stroke="#7188DD" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

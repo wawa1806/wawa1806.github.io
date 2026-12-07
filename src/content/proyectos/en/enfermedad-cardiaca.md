@@ -1,11 +1,13 @@
 ---
 title: 'Predicting heart disease without missing sick patients'
+category: 'Classic ML · Healthcare'
 summary: 'Classification with scikit-learn on 918 patients. The focus is on data quality, on choosing the threshold for screening, and on spotting a possible shortcut in the model.'
 date: 2026-11-24
 status: terminado
 featured: true
 order: 4
 stack: ['Python', 'pandas', 'scikit-learn', 'matplotlib', 'uv']
+figure: '../../../assets/diagramas/enfermedad-cardiaca.svg'
 repo: 'https://github.com/wawa1806/ML-heart-failure'
 cover: '../../../assets/proyectos/heart-tasa-categoricas.png'
 coverAlt: 'Heart disease rate by category for six variables (sex, chest pain type, fasting blood sugar, resting ECG, exercise angina and ST slope), compared with the overall rate of 55%.'

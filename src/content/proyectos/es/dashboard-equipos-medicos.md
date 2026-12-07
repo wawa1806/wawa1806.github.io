@@ -1,11 +1,13 @@
 ---
 title: 'Dashboard de mantenimiento para 2.000 equipos médicos'
+category: 'BI · Pipeline de datos'
 summary: 'Dashboard en Power BI sobre un modelo estrella y un pipeline reproducible en Python con tests y CI. Muestra que el 3,5 % de los equipos concentra el 51 % del costo.'
 date: 2026-08-03
 status: terminado
 featured: true
 order: 3
 stack: ['Power BI', 'DAX', 'Python', 'pytest', 'ruff', 'GitHub Actions']
+figure: '../../../assets/diagramas/dashboard-equipos-medicos.svg'
 repo: 'https://github.com/wawa1806/hospital-equipment-dashboard'
 cover: '../../../assets/proyectos/dashboard-resumen.png'
 coverAlt: 'Página de resumen ejecutivo del dashboard: disponibilidad 99,4 %, avance del plan anual, costos de mantenimiento, órdenes por mes y costo por servicio clínico.'

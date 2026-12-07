@@ -1,5 +1,6 @@
 ---
 title: 'Práctica profesional: costos de mantenimiento y trazabilidad con QR'
+category: 'Ingeniería clínica'
 summary: 'En la Unidad de Equipos Médicos del Hospital Penco-Lirquén hice un reporte de costos de mantenimiento para el proceso de acreditación y un prototipo de identificación de equipos con códigos QR.'
 date: 2026-02-28
 status: terminado

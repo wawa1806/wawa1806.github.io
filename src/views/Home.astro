@@ -1,8 +1,11 @@
 ---
-// Página de inicio. La usan src/pages/index.astro (es) y src/pages/en/index.astro (en).
+// Página de inicio (diseño de Figma "Mi Portafolio").
+// La usan src/pages/index.astro (es) y src/pages/en/index.astro (en).
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectRow from '../components/ProjectRow.astro';
 import ReadingCover from '../components/ReadingCover.astro';
+import photo from '../assets/lukas.png';
 import { site, url, useTranslations, type Lang } from '../i18n/ui';
 import { getProjects, getReadings } from '../lib/content';
 
@@ -14,35 +17,77 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const featured = (await getProjects(lang)).filter((p) => p.data.featured);
 const current = (await getReadings()).filter((r) => r.data.status === 'actual');
+const areas = [1, 2, 3] as const;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<Base lang={lang} route="home">
-  <section class="hero">
-    <p class="role">{t('home.role')}</p>
-    <h1>{t('home.hello')}</h1>
-    <p class="intro">{t('home.intro')}</p>
-    <div class="actions">
-      <a class="btn btn-primary" href={url(lang, 'projects')}>{t('home.cta.projects')}</a>
-      <a class="btn" href={url(lang, 'about')}>{t('home.cta.about')}</a>
-      <a class="plain" href={site.github}>GitHub</a>
-      <a class="plain" href={site.linkedin}>LinkedIn</a>
+<Base lang={lang} route="home" contactNumber="05">
+  <!-- 01 · Portada -->
+  <section class="container hero">
+    <div class="intro">
+      <p class="eyebrow role">{t('home.role')}</p>
+      <h1>{site.name}</h1>
+      <p class="lead">{t('home.intro')}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#proyectos">{t('home.cta.projects')} <span aria-hidden="true">↓</span></a>
+        <a class="link-arrow" href="#contacto">{t('home.cta.contact')} ↗</a>
+      </div>
+    </div>
+    <Image class="photo" src={photo} alt={site.name} width={300} height={376} densities={[1]} loading="eager" />
+  </section>
+
+  <!-- 02 · Proyectos seleccionados -->
+  <section class="container" id="proyectos">
+    <hr class="divider" />
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">02 / {t('home.projects.eyebrow')}</p>
+        <h2>{t('home.projects.title')}</h2>
+      </div>
+      <a class="eyebrow muted-link" href={url(lang, 'projects')}>
+        {t('home.projects.count')} / 01–{pad(featured.length)} · {t('home.all')}
+      </a>
+    </div>
+    <hr class="divider" />
+    {featured.map((project, i) => <ProjectRow project={project} lang={lang} index={i + 1} />)}
+  </section>
+
+  <!-- 03 · Perfil -->
+  <section class="band">
+    <div class="container profile">
+      <div class="profile-text">
+        <p class="eyebrow">03 / {t('home.profile.eyebrow')}</p>
+        <h2>{t('home.profile.title')}</h2>
+        <p class="bio">{t('home.profile.text')}</p>
+        <a class="link-arrow" href={url(lang, 'about')}>{t('home.profile.more')}</a>
+      </div>
+      <div class="areas">
+        <p class="eyebrow areas-title">{t('home.areas')}</p>
+        <ul>
+          {
+            areas.map((n) => (
+              <li>
+                <span class="area-name">
+                  <span class="area-num">{pad(n)}</span>
+                  {t(`home.area.${n}`)}
+                </span>
+                <span class="area-detail">{t(`home.area.${n}.detail`)}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section>
+  <!-- 04 · Ahora -->
+  <section class="container now">
     <div class="section-head">
-      <h2>{t('home.featured')}</h2>
-      <a href={url(lang, 'projects')}>{t('home.all')}</a>
-    </div>
-    <div class="grid">
-      {featured.map((project) => <ProjectCard project={project} lang={lang} />)}
-    </div>
-  </section>
-
-  <section>
-    <div class="section-head">
-      <h2>{t('home.now')}</h2>
-      <a href={url(lang, 'now')}>{t('home.now.more')}</a>
+      <div>
+        <p class="eyebrow">04 / {t('nav.now')}</p>
+        <h2>{t('home.now')}</h2>
+      </div>
+      <a class="eyebrow muted-link" href={url(lang, 'now')}>{t('home.now.more')}</a>
     </div>
     <ul class="now-list">
       {
@@ -52,7 +97,7 @@ const current = (await getReadings()).filter((r) => r.data.status === 'actual');
             <div>
               <span class="tag">{t(`reading.kind.${r.data.kind}`)}</span>
               <p class="now-title">{r.data.title}</p>
-              <p class="muted now-author">{r.data.author}</p>
+              <p class="now-author">{r.data.author}</p>
             </div>
           </li>
         ))
@@ -62,50 +107,169 @@ const current = (await getReadings()).filter((r) => r.data.status === 'actual');
 </Base>
 
 <style>
+  /* Portada */
   .hero {
-    padding-block: 2rem 1rem;
-    max-width: var(--prose);
-  }
-
-  .role {
-    color: var(--accent);
-    font-weight: 600;
-    margin: 0 0 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+    padding-block: 74px 82px;
   }
 
   .intro {
-    font-size: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    max-width: 670px;
+  }
+
+  .role {
+    font-size: 0.8125rem; /* 13 px */
+    font-weight: 700;
+    letter-spacing: 0.088em;
+    text-transform: none;
+    margin-bottom: -8px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(3rem, 7vw, 4.3125rem); /* 69 px */
+    line-height: 1.17;
+    letter-spacing: -0.059em;
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 550px;
     color: var(--muted);
+    font-size: 1.1875rem; /* 19 px */
+    line-height: 30px;
   }
 
   .actions {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 1rem;
-    margin-top: 1.5rem;
+    gap: 23px;
   }
 
-  .plain {
-    font-weight: 600;
+  .hero :global(.photo) {
+    width: 300px;
+    height: 376px;
+    object-fit: cover;
+    flex-shrink: 0;
   }
 
+  /* Encabezado de sección: etiqueta + título a la izquierda, enlace a la derecha */
   .section-head {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: flex-end;
     gap: 1rem;
-    margin-top: 3rem;
+    flex-wrap: wrap;
+    padding-block: 35px 31px;
   }
 
   .section-head h2 {
-    margin: 0 0 1.25rem;
+    margin: 10px 0 0;
+    font-size: clamp(2rem, 4vw, 2.875rem); /* 46 px */
+    line-height: 1.13;
+    letter-spacing: -0.048em;
   }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: 1.25rem;
+  .muted-link {
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.045em;
+  }
+
+  .muted-link:hover {
+    color: var(--accent);
+  }
+
+  #proyectos {
+    padding-bottom: 72px;
+    scroll-margin-top: 80px;
+  }
+
+  /* Perfil */
+  .band {
+    background: var(--bg-alt);
+  }
+
+  .profile {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 3rem;
+    flex-wrap: wrap;
+    padding-block: 58px 61px;
+  }
+
+  .profile-text {
+    max-width: 570px;
+  }
+
+  .profile-text h2 {
+    margin: 14px 0;
+    font-size: clamp(2rem, 4vw, 2.8125rem); /* 45 px */
+    line-height: 1.13;
+    letter-spacing: -0.049em;
+  }
+
+  .bio {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: 1.0625rem;
+    line-height: 27px;
+  }
+
+  .areas {
+    width: min(100%, 473px);
+  }
+
+  .areas-title {
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .areas ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .areas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .area-name {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  .area-num {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.6875rem;
+    color: var(--accent);
+  }
+
+  .area-detail {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  /* Ahora */
+  .now {
+    padding-bottom: 72px;
   }
 
   .now-list {
@@ -124,13 +288,27 @@ const current = (await getReadings()).filter((r) => r.data.status === 'actual');
   }
 
   .now-title {
-    margin: 0.35rem 0 0;
+    margin: 0.4rem 0 0;
     font-weight: 600;
     line-height: 1.3;
   }
 
   .now-author {
     margin: 0.15rem 0 0;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 860px) {
+    .hero {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      padding-block: 40px 56px;
+    }
+
+    .hero :global(.photo) {
+      width: 180px;
+      height: 226px;
+    }
   }
 </style>

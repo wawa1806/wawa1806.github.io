@@ -1,5 +1,6 @@
 ---
 title: 'Internship: maintenance costs and QR traceability'
+category: 'Clinical engineering'
 summary: 'At the Medical Equipment Unit of Hospital Penco-Lirquén I built a maintenance cost report for the accreditation process and a prototype to identify devices with QR codes.'
 date: 2026-02-28
 status: terminado

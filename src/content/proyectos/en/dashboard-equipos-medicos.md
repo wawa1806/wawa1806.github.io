@@ -1,11 +1,13 @@
 ---
 title: 'Maintenance dashboard for 2,000 medical devices'
+category: 'BI · Data pipeline'
 summary: 'A Power BI dashboard on a star schema, fed by a reproducible Python pipeline with tests and CI. It shows that 3.5% of the devices account for 51% of the cost.'
 date: 2026-08-03
 status: terminado
 featured: true
 order: 3
 stack: ['Power BI', 'DAX', 'Python', 'pytest', 'ruff', 'GitHub Actions']
+figure: '../../../assets/diagramas/dashboard-equipos-medicos.svg'
 repo: 'https://github.com/wawa1806/hospital-equipment-dashboard'
 cover: '../../../assets/proyectos/dashboard-resumen.png'
 coverAlt: 'Executive summary page of the dashboard (in Spanish): 99.4% availability, annual plan progress, maintenance costs, monthly work orders and cost by clinical service.'

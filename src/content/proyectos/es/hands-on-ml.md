@@ -1,5 +1,6 @@
 ---
 title: 'Ejercicios de Hands-On Machine Learning'
+category: 'ML · Estudio'
 summary: 'Notebooks y ejercicios del libro de Aurélien Géron (edición Scikit-Learn y PyTorch), para reforzar los fundamentos de ML.'
 date: 2026-11-24
 status: en-curso
