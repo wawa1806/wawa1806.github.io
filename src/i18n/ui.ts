@@ -33,7 +33,7 @@ export function url(lang: Lang, route: RouteKey, slug?: string): string {
 const ui = {
   es: {
     'meta.description':
-      'Portafolio de Lukas Estay, Ingeniero Civil Biomédico: IA aplicada a salud, fine-tuning de LLMs, evaluación de modelos y datos.',
+      'Portafolio de Lukas Estay.',
     'nav.home': 'Inicio',
     'nav.experience': 'Experiencia',
     'nav.projects': 'Proyectos',
@@ -89,7 +89,7 @@ const ui = {
   },
   en: {
     'meta.description':
-      'Portfolio of Lukas Estay, Biomedical Engineer: AI for healthcare, LLM fine-tuning, model evaluation and data.',
+      'Portfolio of Lukas Estay, Biomedical Engineer.',
     'nav.home': 'Home',
     'nav.experience': 'Experience',
     'nav.projects': 'Projects',
