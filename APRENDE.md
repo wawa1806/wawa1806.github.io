@@ -127,3 +127,16 @@ Los colores están en variables CSS (`--bg`, `--text`, `--accent`…) al inicio 
 5. En el repo, en Settings → Pages, escribe el dominio y activa *Enforce HTTPS*.
 
 GitHub redirige automáticamente `wawa1806.github.io` al dominio nuevo.
+
+## 8. Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `npm install` | Instala las dependencias (solo la primera vez) |
+| `npm run dev` | Servidor local en http://localhost:4321 que se recarga al guardar |
+| `npm run build` | Genera el sitio final en `dist/` y valida el contenido |
+| `npm run preview` | Sirve `dist/` para revisarlo antes de publicar |
+
+Cada `git push` a `main` publica el sitio automáticamente (`.github/workflows/deploy.yml`).
+
+Para entender cómo está armado y cómo agregar proyectos o lecturas, lee [`APRENDE.md`](APRENDE.md).
