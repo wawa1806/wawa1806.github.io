@@ -207,16 +207,51 @@ const current = (await getReadings()).filter((r) => r.data.status === 'actual');
     color: var(--muted);
   }
 
+  /* Móvil: la foto va al lado del nombre.
+     `display: contents` hace que .intro "desaparezca" como caja: sus hijos
+     (rol, nombre, párrafo, botones) pasan a ser celdas de la grilla de .hero,
+     y así la foto puede quedar en la misma fila que el nombre. */
   @media (max-width: 860px) {
     .hero {
-      flex-direction: column-reverse;
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'role role'
+        'name photo'
+        'lead lead'
+        'actions actions';
+      align-items: center;
+      gap: 20px 16px;
       padding-block: 40px 56px;
     }
 
+    .intro {
+      display: contents;
+    }
+
+    .role {
+      grid-area: role;
+      margin-bottom: 0;
+    }
+
+    h1 {
+      grid-area: name;
+      font-size: clamp(2.75rem, 12vw, 3.5rem);
+      line-height: 1.05;
+    }
+
+    .lead {
+      grid-area: lead;
+    }
+
+    .actions {
+      grid-area: actions;
+    }
+
     .hero :global(.photo) {
-      width: 180px;
-      height: 226px;
+      grid-area: photo;
+      width: 128px;
+      height: 160px;
     }
   }
 </style>
