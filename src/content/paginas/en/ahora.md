@@ -1,6 +1,5 @@
 ---
 title: 'Now'
-description: 'What Lukas Estay is working on and learning right now.'
 updated: 2026-12-08
 ---
 

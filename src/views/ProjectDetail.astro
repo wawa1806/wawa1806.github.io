@@ -18,7 +18,7 @@ const { slug } = splitId(project.id);
 const { Content } = await render(project);
 ---
 
-<Base lang={lang} route="projects" slug={slug} title={title} description={summary}>
+<Base lang={lang} route="projects" slug={slug} title={title}>
   <article class="container page">
     <a class="back" href={url(lang, 'projects')}>{t('project.back')}</a>
 

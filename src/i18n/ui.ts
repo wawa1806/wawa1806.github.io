@@ -32,8 +32,6 @@ export function url(lang: Lang, route: RouteKey, slug?: string): string {
 
 const ui = {
   es: {
-    'meta.description':
-      'Portafolio de Lukas Estay.',
     'nav.home': 'Inicio',
     'nav.experience': 'Experiencia',
     'nav.projects': 'Proyectos',
@@ -88,8 +86,6 @@ const ui = {
     '404.back': 'Volver al inicio',
   },
   en: {
-    'meta.description':
-      'Portfolio of Lukas Estay, Biomedical Engineer.',
     'nav.home': 'Home',
     'nav.experience': 'Experience',
     'nav.projects': 'Projects',

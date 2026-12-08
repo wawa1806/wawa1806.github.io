@@ -8,16 +8,14 @@ import { languages, site, url, useTranslations, type Lang, type RouteKey } from 
 interface Props {
   lang: Lang;
   title?: string; // sin título = página de inicio
-  description?: string;
   route: RouteKey; // qué página es, para marcar el menú y saltar al otro idioma
   slug?: string; // solo en el detalle de un proyecto
 }
 
-const { lang, title, description, route, slug } = Astro.props;
+const { lang, title, route, slug } = Astro.props;
 const t = useTranslations(lang);
 const otherLang: Lang = lang === 'es' ? 'en' : 'es';
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${t('home.role')}`;
-const desc = description ?? t('meta.description');
 const canonical = new URL(url(lang, route, slug), Astro.site);
 
 const nav: { key: RouteKey; label: string }[] = [
@@ -34,7 +32,8 @@ const nav: { key: RouteKey; label: string }[] = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={desc} />
+    <!-- Sin meta description a propósito: al compartir un link, la vista previa
+         (WhatsApp, LinkedIn…) muestra solo el título. -->
     <link rel="canonical" href={canonical} />
     {
       (Object.keys(languages) as Lang[]).map((l) => (
@@ -42,7 +41,6 @@ const nav: { key: RouteKey; label: string }[] = [
       ))
     }
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

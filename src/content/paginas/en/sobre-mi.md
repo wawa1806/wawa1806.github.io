@@ -1,6 +1,5 @@
 ---
 title: 'About me'
-description: 'Lukas Estay, Biomedical Engineer from Universidad de Concepción (Chile): education, experience, stack and certifications.'
 ---
 
 I'm a **Biomedical Engineer** from Universidad de Concepción (Chile). From the start of my degree I found it amazing, almost magical, that a machine could learn from data, detect patterns and make predictions about real-life problems. On top of that, the way neural networks are designed after the neuron surprised me even more and pulled me further into learning. When ChatGPT came out in 2023 my interest kept growing, and later I was able to take courses closer to computer science, such as "Pattern Recognition and Machine Learning", taught by Professor Rosa Figueroa, and "Generative Artificial Intelligence", taught by Professor Carlos Navarrete. All of this led me to write my thesis on training a small LLM to classify and justify the mortality risk of patients on a surgical waiting list. In August 2026 I successfully defended it with the highest grade (7.0/7.0), and graduated with highest distinction, with a final degree grade of 6.3/7.0 (≈ 3.6/4.0 GPA).

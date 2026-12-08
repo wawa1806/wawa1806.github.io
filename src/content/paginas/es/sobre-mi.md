@@ -1,6 +1,5 @@
 ---
 title: 'Sobre mí'
-description: 'Lukas Estay, Ingeniero Civil Biomédico de la Universidad de Concepción: formación, experiencia, stack y certificaciones.'
 ---
 
 Soy **Ingeniero Civil Biomédico** de la Universidad de Concepción. Desde el inicio de mi carrera me parecía increíble y mágico que una máquina pudiera aprender de datos, detectar patrones y generar predicciones para problemas en la vida real. Junto a esto, la similitud de diseño y base que se usa en las Neural Networks, imitando a una neurona, me sorprendía aún más y me llamaba más a aprender. Ya en 2023 con la salida de ChatGPT mi interés fue aumentando, donde tiempo después pude tomar cursos orientados más a las ciencias de la computación; por ejemplo “Reconocimiento de Patrones y Aprendizaje Automático”, impartido por la profesora Rosa Figueroa, y “Generative Artificial Intelligence”, impartido por el profesor Carlos Navarrete. Todo este camino generó que pudiera realizar mi trabajo de memoria de título en el entrenamiento de un LLM pequeño para la clasificación y justificación del riesgo de mortalidad en pacientes en una lista de espera quirúrgica. Ya en agosto de 2026 defendí con éxito mi trabajo con nota máxima (7,0), y titulándome con distinción máxima, con una nota de titulación de 6,3/7,0 (≈ 3,6/4,0 GPA).

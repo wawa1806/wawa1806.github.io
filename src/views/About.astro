@@ -15,7 +15,7 @@ const page = await getPage(lang, 'sobre-mi');
 const { Content } = await render(page);
 ---
 
-<Base lang={lang} route="about" title={page.data.title} description={page.data.description}>
+<Base lang={lang} route="about" title={page.data.title}>
   <div class="container page">
     <header class="page-head">
       <p class="eyebrow">{t('home.profile.eyebrow')}</p>

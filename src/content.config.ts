@@ -56,7 +56,6 @@ const paginas = defineCollection({
   loader: glob({ base: './src/content/paginas', pattern: '**/*.md' }),
   schema: z.object({
     title: z.string(),
-    description: z.string(),
     updated: z.coerce.date().optional(),
   }),
 });
