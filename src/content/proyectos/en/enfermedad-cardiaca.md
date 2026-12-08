@@ -5,7 +5,7 @@ summary: 'Classification with scikit-learn on 918 patients. The focus is on data
 date: 2026-11-24
 status: terminado
 featured: true
-order: 4
+order: 5
 stack: ['Python', 'pandas', 'scikit-learn', 'matplotlib', 'uv']
 figure: '../../../assets/diagramas/enfermedad-cardiaca.svg'
 repo: 'https://github.com/wawa1806/ML-heart-failure'
@@ -18,6 +18,7 @@ metrics:
     label: 'ROC-AUC on test'
   - value: '10 → 4'
     label: 'missed sick patients (tuned threshold)'
+home: true
 ---
 
 ## The problem

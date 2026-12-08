@@ -2,10 +2,11 @@
 // Dynamic route: one page per English project that has a case study.
 import ProjectDetail from '../../../views/ProjectDetail.astro';
 import { splitId } from '../../../i18n/ui';
-import { getProjects, hasCaseStudy } from '../../../lib/content';
+import { getExperience, getProjects, hasCaseStudy } from '../../../lib/content';
 
 export async function getStaticPaths() {
-  const projects = (await getProjects('en')).filter(hasCaseStudy);
+  const all = [...(await getExperience('en')), ...(await getProjects('en'))];
+  const projects = all.filter(hasCaseStudy);
   return projects.map((project) => ({
     params: { slug: splitId(project.id).slug },
     props: { project },

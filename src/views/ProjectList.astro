@@ -19,14 +19,14 @@ const others = projects.filter((p) => !p.data.featured);
 <Base lang={lang} route="projects" title={t('projects.title')}>
   <div class="container page">
     <header class="page-head">
-      <p class="eyebrow">{t('home.projects.eyebrow')}</p>
+      <p class="eyebrow">{t('projects.eyebrow')}</p>
       <h1>{t('projects.title')}</h1>
       <p>{t('projects.intro')}</p>
     </header>
 
     <h2 class="eyebrow list-title">{t('projects.featured')}</h2>
     <hr class="divider" />
-    {featured.map((project, i) => <ProjectRow project={project} lang={lang} index={i + 1} />)}
+    {featured.map((project, i) => <ProjectRow project={project} lang={lang} number={i + 1} eager={i < 2} />)}
 
     {
       others.length > 0 && (
@@ -34,7 +34,7 @@ const others = projects.filter((p) => !p.data.featured);
           <h2 class="eyebrow list-title">{t('projects.others')}</h2>
           <hr class="divider" />
           {others.map((project, i) => (
-            <ProjectRow project={project} lang={lang} index={featured.length + i + 1} compact />
+            <ProjectRow project={project} lang={lang} number={featured.length + i + 1} compact />
           ))}
         </>
       )

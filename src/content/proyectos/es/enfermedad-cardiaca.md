@@ -5,7 +5,7 @@ summary: 'Clasificación con scikit-learn sobre 918 pacientes. El foco está en 
 date: 2026-11-24
 status: terminado
 featured: true
-order: 4
+order: 5
 stack: ['Python', 'pandas', 'scikit-learn', 'matplotlib', 'uv']
 figure: '../../../assets/diagramas/enfermedad-cardiaca.svg'
 repo: 'https://github.com/wawa1806/ML-heart-failure'
@@ -18,6 +18,7 @@ metrics:
     label: 'ROC-AUC en test'
   - value: '10 → 4'
     label: 'enfermos no detectados (umbral ajustado)'
+home: true
 ---
 
 ## El problema

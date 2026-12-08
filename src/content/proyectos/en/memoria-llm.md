@@ -1,13 +1,12 @@
 ---
 title: 'A local LLM that classifies and explains mortality risk on a surgical waiting list'
-category: 'LLMs · Fine-tuning'
+category: 'LLMs · Machine learning'
 summary: 'Undergraduate thesis: LoRA fine-tuning of Qwen3.5-4B on a consumer GPU. It classifies risk (Low, Medium, High), justifies each decision, and outperforms two models with more than 100B parameters.'
 date: 2026-08-01
 status: terminado
-featured: true
 order: 1
-stack: ['Python', 'PyTorch', 'HuggingFace', 'LoRA / PEFT', 'LLM-as-a-Judge', 'pandas', 'XGBoost']
-figure: '../../../assets/diagramas/memoria-llm.svg'
+stack: ['Python', 'PyTorch', 'HuggingFace', 'LoRA / PEFT', 'LLM Evaluation', 'pandas', 'XGBoost']
+figure: '../../../assets/experiencia/udec.jpg'
 metrics:
   - value: '0.37 → 0.88'
     label: 'Macro-F1 (base → fine-tuned)'
@@ -17,6 +16,10 @@ metrics:
     label: 'VRAM to run it'
   - value: '99.1%'
     label: 'justifications without hallucinations'
+type: experiencia
+privateRepo: true
+report: '/docs/memoria-lukas-estay.pdf'
+home: true
 ---
 
 Undergraduate thesis in Biomedical Engineering (Universidad de Concepción, Chile, 2026), graded 7.0 out of 7.0.

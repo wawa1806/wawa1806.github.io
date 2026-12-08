@@ -1,12 +1,11 @@
 ---
 title: 'Now'
 description: 'What Lukas Estay is working on and learning right now.'
-updated: 2026-12-06
+updated: 2026-12-08
 ---
 
-A "now" page tells what I'm focused on at the moment: not a CV, but a snapshot of the present.
+- **Looking for my first job** as an AI/ML Engineer, the areas that interest me most. That said, I can also work as a Biomedical Engineer without any problem.
 
-- **Looking for my first job** in AI/ML or data. I'm especially interested in projects that apply AI to healthcare.
-- **Strengthening my machine learning fundamentals** by alternating Géron's book (classic ML, then PyTorch) with Chip Huyen's book and Karpathy's course.
-- **Competing on Kaggle** to practice on real problems and keep a tidy experiment log.
-- **Building more with MCP** and AI agents, after my first server.
+- **Strengthening my fundamentals in machine learning and AI engineering.**
+
+- **Building personal projects** to reinforce what I know and keep learning.

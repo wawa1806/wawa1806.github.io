@@ -1,5 +1,5 @@
 ---
-// Página de inicio (diseño de Figma "Mi Portafolio").
+// Página de inicio (diseño de Figma "Mi Portafolio", vista 01).
 // La usan src/pages/index.astro (es) y src/pages/en/index.astro (en).
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -7,7 +7,7 @@ import ProjectRow from '../components/ProjectRow.astro';
 import ReadingCover from '../components/ReadingCover.astro';
 import photo from '../assets/lukas.png';
 import { site, url, useTranslations, type Lang } from '../i18n/ui';
-import { getProjects, getReadings } from '../lib/content';
+import { getExperience, getProjects, getReadings } from '../lib/content';
 
 interface Props {
   lang: Lang;
@@ -15,78 +15,57 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const featured = (await getProjects(lang)).filter((p) => p.data.featured);
+// En el inicio salen solo las entradas marcadas con `home: true`.
+const experience = (await getExperience(lang)).filter((p) => p.data.home);
+const projects = (await getProjects(lang)).filter((p) => p.data.home);
 const current = (await getReadings()).filter((r) => r.data.status === 'actual');
-const areas = [1, 2, 3] as const;
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<Base lang={lang} route="home" contactNumber="05">
-  <!-- 01 · Portada -->
+<Base lang={lang} route="home">
+  <!-- Portada -->
   <section class="container hero">
     <div class="intro">
       <p class="eyebrow role">{t('home.role')}</p>
       <h1>{site.name}</h1>
-      <p class="lead">{t('home.intro')}</p>
+      <p class="lead">
+        <span class="hello">{t('home.hello')}</span>
+        {t('home.intro')}
+      </p>
       <div class="actions">
-        <a class="btn btn-primary" href="#proyectos">{t('home.cta.projects')} <span aria-hidden="true">↓</span></a>
-        <a class="link-arrow" href="#contacto">{t('home.cta.contact')} ↗</a>
+        <a class="btn btn-primary" href={url(lang, 'about')}>{t('home.cta.about')} <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href={`mailto:${site.email}`}>{t('home.cta.contact')} <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <Image class="photo" src={photo} alt={site.name} width={300} height={376} densities={[1]} loading="eager" />
   </section>
 
-  <!-- 02 · Proyectos seleccionados -->
-  <section class="container" id="proyectos">
+  <!-- Experiencia -->
+  <section class="container block" id="experiencia">
     <hr class="divider" />
     <div class="section-head">
-      <div>
-        <p class="eyebrow">02 / {t('home.projects.eyebrow')}</p>
-        <h2>{t('home.projects.title')}</h2>
-      </div>
-      <a class="eyebrow muted-link" href={url(lang, 'projects')}>
-        {t('home.projects.count')} / 01–{pad(featured.length)} · {t('home.all')}
-      </a>
+      <h2>{t('home.experience.title')}</h2>
+      <a class="eyebrow muted-link" href={url(lang, 'experience')}>{t('home.more')}</a>
     </div>
     <hr class="divider" />
-    {featured.map((project, i) => <ProjectRow project={project} lang={lang} index={i + 1} />)}
+    {experience.map((item) => <ProjectRow project={item} lang={lang} />)}
   </section>
 
-  <!-- 03 · Perfil -->
-  <section class="band">
-    <div class="container profile">
-      <div class="profile-text">
-        <p class="eyebrow">03 / {t('home.profile.eyebrow')}</p>
-        <h2>{t('home.profile.title')}</h2>
-        <p class="bio">{t('home.profile.text')}</p>
-        <a class="link-arrow" href={url(lang, 'about')}>{t('home.profile.more')}</a>
-      </div>
-      <div class="areas">
-        <p class="eyebrow areas-title">{t('home.areas')}</p>
-        <ul>
-          {
-            areas.map((n) => (
-              <li>
-                <span class="area-name">
-                  <span class="area-num">{pad(n)}</span>
-                  {t(`home.area.${n}`)}
-                </span>
-                <span class="area-detail">{t(`home.area.${n}.detail`)}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 · Ahora -->
-  <section class="container now">
+  <!-- Proyectos -->
+  <section class="container block" id="proyectos">
+    <hr class="divider" />
     <div class="section-head">
-      <div>
-        <p class="eyebrow">04 / {t('nav.now')}</p>
-        <h2>{t('home.now')}</h2>
-      </div>
+      <h2>{t('home.projects.title')}</h2>
+      <a class="eyebrow muted-link" href={url(lang, 'projects')}>{t('home.more')}</a>
+    </div>
+    <hr class="divider" />
+    {projects.map((project) => <ProjectRow project={project} lang={lang} />)}
+  </section>
+
+  <!-- Ahora -->
+  <section class="container block now">
+    <hr class="divider" />
+    <div class="section-head">
+      <h2>{t('home.now')}</h2>
       <a class="eyebrow muted-link" href={url(lang, 'now')}>{t('home.now.more')}</a>
     </div>
     <ul class="now-list">
@@ -170,7 +149,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .section-head h2 {
-    margin: 10px 0 0;
+    margin: 0;
     font-size: clamp(2rem, 4vw, 2.875rem); /* 46 px */
     line-height: 1.13;
     letter-spacing: -0.048em;
@@ -186,90 +165,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--accent);
   }
 
-  #proyectos {
+  .block {
     padding-bottom: 72px;
     scroll-margin-top: 80px;
   }
 
-  /* Perfil */
-  .band {
-    background: var(--bg-alt);
-  }
-
-  .profile {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 3rem;
-    flex-wrap: wrap;
-    padding-block: 58px 61px;
-  }
-
-  .profile-text {
-    max-width: 570px;
-  }
-
-  .profile-text h2 {
-    margin: 14px 0;
-    font-size: clamp(2rem, 4vw, 2.8125rem); /* 45 px */
-    line-height: 1.13;
-    letter-spacing: -0.049em;
-  }
-
-  .bio {
-    margin: 0 0 1rem;
-    color: var(--muted);
-    font-size: 1.0625rem;
-    line-height: 27px;
-  }
-
-  .areas {
-    width: min(100%, 473px);
-  }
-
-  .areas-title {
-    padding-bottom: 11px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .areas ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .areas li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    padding-block: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .area-name {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-weight: 600;
-    font-size: 0.9375rem;
-  }
-
-  .area-num {
-    font-family: var(--mono);
-    font-weight: 400;
-    font-size: 0.6875rem;
-    color: var(--accent);
-  }
-
-  .area-detail {
-    font-size: 0.8125rem;
-    color: var(--muted);
+  /* El saludo va en su propia línea, con el mismo estilo del párrafo. */
+  .hello {
+    display: block;
   }
 
   /* Ahora */
-  .now {
-    padding-bottom: 72px;
+  .now .section-head {
+    padding-bottom: 28px;
   }
 
   .now-list {

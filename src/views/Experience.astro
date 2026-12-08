@@ -1,0 +1,28 @@
+---
+// Experiencia (vista 02 de Figma): memoria de título y práctica profesional.
+// Son entradas de la colección `proyectos` con `type: experiencia`.
+import Base from '../layouts/Base.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { getExperience } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const items = await getExperience(lang);
+---
+
+<Base lang={lang} route="experience" title={t('experience.title')}>
+  <div class="container page">
+    <header class="page-head">
+      <p class="eyebrow">{t('experience.eyebrow')}</p>
+      <h1>{t('experience.title')}</h1>
+    </header>
+    <hr class="divider" />
+    {/* Las dos filas se ven al abrir la página: sus fotos se cargan de inmediato. */}
+    {items.map((item, i) => <ProjectRow project={item} lang={lang} number={i + 1} eager={i < 2} />)}
+  </div>
+</Base>

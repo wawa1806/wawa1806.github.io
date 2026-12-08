@@ -4,7 +4,7 @@ category: 'ML clásico · Salud'
 summary: 'Clasificador maligno/benigno sobre 569 muestras de aspiración con aguja fina, con un pipeline de scikit-learn que evita fuga de datos y prioriza el recall de la clase maligna.'
 date: 2025-12-01
 status: terminado
-order: 5
+order: 4
 stack: ['Python', 'scikit-learn', 'pandas', 'matplotlib']
 repo: 'https://github.com/wawa1806/Ds-Project-breast-cancer-wisconsin'
 cover: '../../../assets/proyectos/cancer-mama-infografia.png'
@@ -16,6 +16,9 @@ metrics:
     label: 'ROC-AUC en test'
   - value: '1 / 0'
     label: 'falsos negativos / positivos'
+featured: true
+home: true
+figure: '../../../assets/diagramas/cancer-mama.svg'
 ---
 
 ## Enfoque

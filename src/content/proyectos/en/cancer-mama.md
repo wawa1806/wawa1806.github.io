@@ -4,7 +4,7 @@ category: 'Classic ML · Healthcare'
 summary: 'A malignant/benign classifier on 569 fine-needle aspiration samples, with a leakage-safe scikit-learn pipeline that prioritizes recall for the malignant class.'
 date: 2025-12-01
 status: terminado
-order: 5
+order: 4
 stack: ['Python', 'scikit-learn', 'pandas', 'matplotlib']
 repo: 'https://github.com/wawa1806/Ds-Project-breast-cancer-wisconsin'
 cover: '../../../assets/proyectos/cancer-mama-infografia.png'
@@ -16,6 +16,9 @@ metrics:
     label: 'ROC-AUC on test'
   - value: '1 / 0'
     label: 'false negatives / positives'
+featured: true
+home: true
+figure: '../../../assets/diagramas/cancer-mama.svg'
 ---
 
 ## Approach

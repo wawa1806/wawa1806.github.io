@@ -37,7 +37,7 @@ const readings = await getReadings();
           <h2 class="eyebrow list-title">{t('now.projects')}</h2>
           <hr class="divider" />
           {ongoing.map((project, i) => (
-            <ProjectRow project={project} lang={lang} index={i + 1} compact />
+            <ProjectRow project={project} lang={lang} number={i + 1} compact />
           ))}
         </>
       )

@@ -91,11 +91,14 @@ Aparece en "Ahora". Si `status: actual`, también aparece en la página de inici
 
 1. Crea `src/content/proyectos/es/mi-proyecto.md` y `src/content/proyectos/en/mi-proyecto.md` (mismo nombre).
 2. Copia el encabezado de un proyecto existente y ajusta los campos.
-3. Si escribes texto debajo del encabezado, el proyecto tiene página propia. Si lo dejas vacío, la tarjeta lleva directo al repositorio.
-4. `featured: true` lo muestra en el inicio; `order` define la posición (menor = más arriba).
-5. `category: 'LLMs · Fine-tuning'` es la etiqueta azul sobre el título. Si no la pones, se muestra la fecha.
-6. `figure: '../../../assets/diagramas/mi-proyecto.svg'` es el diagrama de la fila (276×145). Copia uno de los existentes y edítalo: fondo `#E9EEFC`, grilla `#CDD7F2` y azul `#2345D6`, como en el diseño de Figma.
-7. Para una imagen grande dentro del caso, ponla en `src/assets/proyectos/` y en el encabezado escribe `cover: '../../../assets/proyectos/archivo.png'` y `coverAlt: 'descripción'`.
+3. `repo: 'https://github.com/...'` pone el ícono de GitHub a la derecha de la fila. Si el repositorio es privado, usa `privateRepo: true`: el ícono sale gris y sin enlace.
+4. `report: '/docs/archivo.pdf'` agrega el ícono PDF (el archivo va en `public/docs/`). Lo usa la memoria.
+5. `type: experiencia` manda la entrada a la página **Experiencia** (memoria y práctica). Sin `type`, es un proyecto.
+6. `featured: true` lo pone en "Destacados" (con imagen) en la página Proyectos; `home: true` lo muestra en el inicio; `order` define la posición (menor = más arriba).
+7. `category: 'LLMs · Fine-tuning'` es la etiqueta azul sobre el título. Si no la pones, se muestra la fecha.
+8. `figure:` es la imagen de la fila (276×145). En proyectos es un diagrama (`../../../assets/diagramas/mi-proyecto.svg`): copia uno de los existentes y edítalo, con fondo `#E9EEFC`, grilla `#CDD7F2` y azul `#2345D6`. En experiencia es una foto (`src/assets/experiencia/`), que recibe un velo azul encima.
+9. **Páginas de caso:** el texto debajo del encabezado es el caso completo (problema, enfoque, resultados). Por ahora esas páginas están apagadas y las filas llevan a GitHub. Para volver a publicarlas, cambia `CASE_STUDIES_ENABLED` a `true` en `src/lib/content.ts`.
+10. Para una imagen grande dentro del caso, ponla en `src/assets/proyectos/` y en el encabezado escribe `cover: '../../../assets/proyectos/archivo.png'` y `coverAlt: 'descripción'`.
 
 ### Actualizar la página "Ahora"
 
