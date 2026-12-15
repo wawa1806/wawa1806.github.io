@@ -33,6 +33,7 @@ Maintenance cost report in Python and Excel, used as input for the hospital's ac
 - Mentor at the pre-congress course of the 47th Chilean Congress of Internal Medicine, held at the Institutional Health Simulation Center (Universidad de Concepción)
 - 1st International Congress of Statistics and Data Science (Universidad de Concepción)
 - School of Intelligent Problem Solving (Universidad San Sebastián)
+- HackaConce 2026 "Safe AI for People" hackathon (Universidad del Desarrollo)
 
 ## Stack
 
