@@ -33,6 +33,7 @@ Reporte de costos de mantenimiento en Python y Excel, usado como insumo para la 
 - Mentor en curso precongreso del XLVII Congreso Chileno de Medicina Interna en el Centro Institucional de Simulación en Salud (Universidad de Concepción)
 - 1er Congreso Internacional de Estadística y Ciencia de Datos (Universidad de Concepción)
 - Escuela de Resolución Inteligente de Problemas (Universidad San Sebastián)
+- HackaConce 2026 "IA segura para las personas" (Universidad del Desarrollo)
 
 ## Stack
 
