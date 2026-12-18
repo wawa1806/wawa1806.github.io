@@ -1,12 +1,12 @@
 ---
 import type { Lang } from '../i18n/ui';
 
-interface Props { report: string; lang: Lang }
-const { report, lang } = Astro.props;
+interface Props { report: string; lang: Lang; size?: number }
+const { report, lang, size = 26 } = Astro.props;
 const label = lang === 'es' ? 'Abrir memoria (PDF)' : 'Open thesis (PDF, Spanish)';
 ---
 <a href={report} target="_blank" rel="noopener" aria-label={label} title={label}>
-  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor"
+  <svg width={size} height={size} viewBox="0 0 26 26" fill="none" stroke="currentColor"
     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
     <path d="M5 9V4a2 2 0 0 1 2-2h8l6 6v1M15 2v6h6M5 21v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1" />
     <path d="M4 18v-6h2a1.8 1.8 0 0 1 0 3.6H4M11 12v6h1.5a3 3 0 0 0 0-6H11M19 18v-6h3.5M19 15h2.7" />

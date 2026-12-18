@@ -58,7 +58,7 @@ const entries = all.filter(item => home ? item.data.home : item.data.featured);
       <div class="links">
         <span>{tools.join(' · ')}</span>
         {repo && <RepoLink {repo} {title} {lang} />}
-        {report && <ReportLink {report} {lang} />}
+        {report && <ReportLink {report} {lang} size={home ? 18 : undefined} />}
       </div>
     </div>
   </article>
