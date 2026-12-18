@@ -1,8 +1,9 @@
 ---
-// Ahora: texto libre + proyectos en curso + lecturas y cursos.
+// Ahora: texto libre, participaciones recientes, proyectos en curso y lecturas.
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectRow from '../components/ProjectRow.astro';
+import RecentEvents from '../components/RecentEvents.astro';
 import ReadingCover from '../components/ReadingCover.astro';
 import { formatDate, useTranslations, type Lang } from '../i18n/ui';
 import { getPage, getProjects, getReadings } from '../lib/content';
@@ -31,13 +32,15 @@ const readings = await getReadings();
       <Content />
     </div>
 
+    <RecentEvents lang={lang} />
+
     {
       ongoing.length > 0 && (
         <>
           <h2 class="eyebrow list-title">{t('now.projects')}</h2>
           <hr class="divider" />
-          {ongoing.map((project, i) => (
-            <ProjectRow project={project} lang={lang} number={i + 1} compact />
+          {ongoing.map((project) => (
+            <ProjectRow project={project} lang={lang} compact />
           ))}
         </>
       )
@@ -67,6 +70,10 @@ const readings = await getReadings();
 </Base>
 
 <style>
+  .prose :global(ul) { padding-left: 1.1rem }
+  .prose :global(li p) { margin-block: 0 }
+  .prose :global(li + li) { margin-top: 1rem }
+
   .list-title {
     margin: 3rem 0 0.75rem;
     font-weight: 400;

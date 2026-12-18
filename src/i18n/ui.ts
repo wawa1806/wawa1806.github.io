@@ -24,7 +24,7 @@ export const routes = {
 } as const;
 export type RouteKey = keyof typeof routes;
 
-/** URL interna de una página: url('en', 'projects', 'memoria-llm') → /en/projects/memoria-llm/ */
+/** URL interna de una página: url('en', 'experience', 'memoria-llm') → /en/experience/memoria-llm/ */
 export function url(lang: Lang, route: RouteKey, slug?: string): string {
   const path = [routes[route][lang], slug].filter(Boolean).join('/');
   return getRelativeLocaleUrl(lang, path);
@@ -32,6 +32,7 @@ export function url(lang: Lang, route: RouteKey, slug?: string): string {
 
 const ui = {
   es: {
+    'nav.label': 'Principal',
     'nav.home': 'Inicio',
     'nav.experience': 'Experiencia',
     'nav.projects': 'Proyectos',
@@ -42,8 +43,7 @@ const ui = {
     'lang.switch': 'Read in English',
     'home.hello': '¡Hola, soy Lukas!',
     'home.role': 'Ingeniero Civil Biomédico · IA/ML Engineer',
-    'home.intro':
-      'Titulado en 2026 de la Universidad de Concepción. Durante mi formación me enfoqué bastante en las áreas de Machine Learning y LLMs. Esto llevó a que realizara mi trabajo de memoria de título en el entrenamiento de un LLM pequeño para la clasificación y justificación del riesgo de mortalidad en pacientes en una lista de espera quirúrgica. Actualmente me encuentro en búsqueda de mi primera oportunidad laboral y me sigo especializando de manera autodidacta en las áreas de Machine Learning e IA.',
+    'home.intro': 'Titulado en 2026 de la Universidad de Concepción. Durante mi formación me enfoqué bastante en las áreas de Machine Learning y LLMs. Esto llevó a que realizara mi trabajo de memoria de título en el entrenamiento de un LLM pequeño para la clasificación y justificación del riesgo de mortalidad en pacientes en una lista de espera quirúrgica. Actualmente me encuentro en búsqueda de mi primera oportunidad laboral y me sigo especializando de manera autodidacta en las áreas de Machine Learning e IA.',
     'home.cta.about': 'Sobre mí',
     'home.cta.contact': 'Escríbeme',
     'home.experience.title': 'Experiencia',
@@ -52,7 +52,6 @@ const ui = {
     'home.profile.eyebrow': 'Perfil',
     'home.now': 'En qué estoy ahora',
     'home.now.more': 'Más detalles →',
-    'experience.eyebrow': 'Memoria y práctica',
     'experience.title': 'Experiencia',
     'projects.eyebrow': 'Trabajo seleccionado',
     'projects.title': 'Proyectos',
@@ -66,9 +65,12 @@ const ui = {
     'project.github': 'Ver el código en GitHub',
     'project.private': 'Repositorio privado (por ahora no es público)',
     'project.pdf': 'Abrir el informe de la memoria (PDF)',
-    'project.back': '← Volver a proyectos',
+    'experience.back': 'Volver a Experiencia',
+    'experience.pdf': 'Leer memoria (PDF)',
     'project.stack': 'Stack',
     'project.read': 'Leer caso →',
+    'now.recent': 'Últimas participaciones',
+    'now.all': 'Ver todas',
     'now.projects': 'Proyectos en curso',
     'now.reading': 'Lecturas y cursos',
     'now.updated': 'Actualizado',
@@ -86,6 +88,7 @@ const ui = {
     '404.back': 'Volver al inicio',
   },
   en: {
+    'nav.label': 'Main',
     'nav.home': 'Home',
     'nav.experience': 'Experience',
     'nav.projects': 'Projects',
@@ -96,8 +99,7 @@ const ui = {
     'lang.switch': 'Leer en español',
     'home.hello': "Hi, I'm Lukas!",
     'home.role': 'Biomedical Engineer · AI/ML Engineer',
-    'home.intro':
-      "I graduated in 2026 from Universidad de Concepción (Chile). During my studies I focused heavily on machine learning and LLMs, which led me to write my thesis on training a small LLM to classify and justify the mortality risk of patients on a surgical waiting list. I'm currently looking for my first job, and I keep specializing in machine learning and AI through self-directed study.",
+    'home.intro': "I graduated in 2026 from Universidad de Concepción (Chile). During my studies I focused heavily on machine learning and LLMs, which led me to write my thesis on training a small LLM to classify and justify the mortality risk of patients on a surgical waiting list. I'm currently looking for my first job, and I keep specializing in machine learning and AI through self-directed study.",
     'home.cta.about': 'About me',
     'home.cta.contact': 'Get in touch',
     'home.experience.title': 'Experience',
@@ -106,7 +108,6 @@ const ui = {
     'home.profile.eyebrow': 'Profile',
     'home.now': "What I'm doing now",
     'home.now.more': 'More details →',
-    'experience.eyebrow': 'Thesis and internship',
     'experience.title': 'Experience',
     'projects.eyebrow': 'Selected work',
     'projects.title': 'Projects',
@@ -120,9 +121,12 @@ const ui = {
     'project.github': 'View the code on GitHub',
     'project.private': 'Private repository (not public for now)',
     'project.pdf': 'Open the thesis report (PDF)',
-    'project.back': '← Back to projects',
+    'experience.back': 'Back to Experience',
+    'experience.pdf': 'Read thesis (PDF, Spanish)',
     'project.stack': 'Stack',
     'project.read': 'Read case study →',
+    'now.recent': 'Recent events',
+    'now.all': 'View all',
     'now.projects': 'Ongoing projects',
     'now.reading': 'Reading and courses',
     'now.updated': 'Updated',

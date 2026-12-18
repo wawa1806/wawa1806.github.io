@@ -1,5 +1,5 @@
 ---
-// Página de un proyecto: encabezado con métricas y enlaces, imagen y el caso en Markdown.
+// Detalle de una experiencia: encabezado con métricas y enlaces, imagen y el caso en Markdown.
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -7,40 +7,39 @@ import { formatDate, splitId, url, useTranslations, type Lang } from '../i18n/ui
 
 interface Props {
   lang: Lang;
-  project: CollectionEntry<'proyectos'>;
+  entry: CollectionEntry<'experiencia'>;
 }
 
-const { lang, project } = Astro.props;
+const { lang, entry } = Astro.props;
 const t = useTranslations(lang);
-const { title, category, summary, date, status, stack, metrics, repo, links, cover, coverAlt, figure } =
-  project.data;
-const { slug } = splitId(project.id);
-const { Content } = await render(project);
+const { title, category, summary, date, status, stack, metrics, repo, report, links, cover, coverAlt, figure } =
+  entry.data;
+const { slug } = splitId(entry.id);
+const { Content } = await render(entry);
 ---
 
-<Base lang={lang} route="projects" slug={slug} title={title}>
+<Base lang={lang} route="experience" slug={slug} title={title}>
   <article class="container page">
-    <a class="back" href={url(lang, 'projects')}>{t('project.back')}</a>
+    <a class="back" href={url(lang, 'experience')}>{t('experience.back')}</a>
 
     <header class="head">
       <div class="head-text">
         <p class="eyebrow">
-          {category ?? t('projects.title')} · {formatDate(date, lang)}
+          {category ?? t('experience.title')} · {formatDate(date, lang)}
           {status === 'en-curso' && ` · ${t('project.status.en-curso')}`}
         </p>
         <h1>{title}</h1>
         <p class="summary">{summary}</p>
         <div class="links">
           {
-            repo ? (
+            repo && (
               <a class="btn btn-primary" href={repo}>
-                {t('project.repo')} <span aria-hidden="true">↗</span>
+                {t('project.repo')}
               </a>
-            ) : (
-              <span class="eyebrow private">{t('project.private')}</span>
             )
           }
-          {links.map((l) => <a class="btn" href={l.url}>{l.label} ↗</a>)}
+          {report && <a class="btn btn-primary" href={report} target="_blank" rel="noopener">{t('experience.pdf')}</a>}
+          {links.map((l) => <a class="btn" href={l.url}>{l.label}</a>)}
         </div>
       </div>
       {figure && <Image class="figure" src={figure} alt="" width={276} height={145} densities={[1, 2]} />}
@@ -95,6 +94,7 @@ const { Content } = await render(project);
   }
 
   .head-text {
+    min-width: 0;
     max-width: var(--prose);
   }
 
@@ -103,7 +103,7 @@ const { Content } = await render(project);
   }
 
   h1 {
-    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    font:620 clamp(2rem, 4vw, 2.75rem)/1.14 var(--font);
   }
 
   .summary {
@@ -127,8 +127,9 @@ const { Content } = await render(project);
 
   .head :global(.figure) {
     flex-shrink: 0;
+    border-radius:7px;
     width: 276px;
-    height: 145px;
+    height: auto;
   }
 
   /* Métricas: celdas separadas por líneas, como la lista de áreas del diseño */
@@ -150,7 +151,8 @@ const { Content } = await render(project);
   .metrics dd {
     margin: 0;
     font-weight: 600;
-    font-size: 1.75rem;
+    font-size: 1.55rem;
+    overflow-wrap:anywhere;
     letter-spacing: -0.03em;
     color: var(--accent);
   }

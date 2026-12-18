@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { repo: string; title: string; lang: Lang }
+const { repo, title, lang } = Astro.props;
+const label = `${useTranslations(lang)('project.repo')} · ${title}`;
+---
+<a href={repo} aria-label={label} title={label}>
+  <Icon name="github" size={20} />
+</a>
+<style>
+  a {
+    display: inline-grid;
+    place-items: center;
+    position: relative;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    color: var(--accent);
+  }
+  a:hover, a:focus-visible { background: var(--tag-bg) }
+</style>

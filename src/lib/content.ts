@@ -1,34 +1,34 @@
 // Consultas al contenido, filtradas por idioma y ordenadas.
 // Las páginas las usan en vez de llamar a getCollection() directamente.
-import { getCollection, getEntry } from 'astro:content';
-import { splitId, type Lang } from '../i18n/ui';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { splitId, url, type Lang } from '../i18n/ui';
+import { experienceDetailsEnabled } from './features.mjs';
 
-async function getEntries(lang: Lang, type: 'proyecto' | 'experiencia') {
-  const all = await getCollection(
-    'proyectos',
-    ({ id, data }) => splitId(id).lang === lang && data.type === type,
-  );
-  return all.sort(
+export type PortfolioEntry = CollectionEntry<'proyectos' | 'experiencia'>;
+
+async function getEntries<C extends 'proyectos' | 'experiencia'>(lang: Lang, collection: C) {
+  const entries = await getCollection(collection, ({ id }) => splitId(id).lang === lang);
+  return entries.sort(
     (a, b) => a.data.order - b.data.order || b.data.date.getTime() - a.data.date.getTime(),
   );
 }
 
-/** Proyectos (página Proyectos). */
-export const getProjects = (lang: Lang) => getEntries(lang, 'proyecto');
-
-/** Memoria y práctica (página Experiencia). */
+export const getProjects = (lang: Lang) => getEntries(lang, 'proyectos');
 export const getExperience = (lang: Lang) => getEntries(lang, 'experiencia');
 
-/**
- * Páginas de caso (/proyectos/<slug>/). Por ahora apagadas: las filas enlazan
- * a GitHub. El texto de cada caso sigue en su archivo .md; para volver a
- * publicarlas basta con poner esto en true.
- */
-export const CASE_STUDIES_ENABLED = false;
+export async function getExperiencePaths(lang: Lang) {
+  if (!experienceDetailsEnabled) return [];
+  const entries = await getExperience(lang);
+  return entries.map((entry) => ({
+    params: { slug: splitId(entry.id).slug },
+    props: { entry },
+  }));
+}
 
-/** Un proyecto tiene página propia solo si su archivo trae texto bajo el encabezado. */
-export function hasCaseStudy(project: { body?: string }) {
-  return CASE_STUDIES_ENABLED && Boolean(project.body?.trim());
+export function experienceHref(entry: PortfolioEntry) {
+  if (!experienceDetailsEnabled || entry.collection !== 'experiencia') return undefined;
+  const { lang, slug } = splitId(entry.id);
+  return url(lang, 'experience', slug);
 }
 
 const statusOrder = { actual: 0, terminado: 1, pendiente: 2 } as const;
@@ -46,4 +46,26 @@ export async function getPage(lang: Lang, name: 'sobre-mi' | 'ahora') {
   const page = await getEntry('paginas', `${lang}/${name}`);
   if (!page) throw new Error(`Falta src/content/paginas/${lang}/${name}.md`);
   return page;
+}
+
+// En Sobre mí se añaden las nuevas participaciones al final de la lista.
+// OJO: busca el título exacto "## Participación" / "## Involvement" en sobre-mi.md.
+// Si se renombra esa sección, hay que cambiar `heading` aquí también (si no, el build falla).
+export async function getRecentEvents(lang: Lang) {
+  const about = await getPage(lang, 'sobre-mi');
+  const heading = lang === 'es' ? 'Participación' : 'Involvement';
+  const lines = (about.body ?? '').split(/\r?\n/);
+  const start = lines.findIndex(line => line.trim() === '## ' + heading);
+  if (start < 0) throw new Error('Falta la sección ' + heading + ' en ' + about.id);
+
+  const events = [];
+  for (const line of lines.slice(start + 1)) {
+    if (/^#{1,2}\s/.test(line)) break;
+    const item = line.match(/^\s*[-*+]\s+(.+?)(?:\s+\(([^()]+)\))?\s*$/);
+    if (item) events.push({ name: item[1], institution: item[2] });
+  }
+  return {
+    recent: events.slice(-3).reverse(),
+    allHref: url(lang, 'about') + '#' + heading.toLowerCase(),
+  };
 }

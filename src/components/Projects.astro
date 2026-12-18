@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import RepoLink from './RepoLink.astro';
+import ReportLink from './ReportLink.astro';
+import ProjectArt from './ProjectArt.astro';
+import ProjectCategory from './ProjectCategory.astro';
+import { experienceHref, getProjects, getExperience } from '../lib/content';
+import { splitId, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; section?: "experience" | "projects"; home?: boolean }
+const { lang, section = 'projects', home = false } = Astro.props;
+const all = section === 'experience' ? await getExperience(lang) : await getProjects(lang);
+const entries = all.filter(item => home ? item.data.home : item.data.featured);
+---
+{entries.map(item => {
+  const { slug } = splitId(item.id);
+  const { repo, report, figure, stack } = item.data;
+  // Título, descripción y stack salen del .md de cada proyecto (un solo lugar para el texto).
+  const { title, summary: description } = item.data;
+  const tools = stack.slice(0, 3);
+  const href = experienceHref(item);
+  return <article>
+    <div class="art">
+      {item.collection === 'experiencia' && figure
+        ? <Image class="campus" src={figure} alt="" width={320} height={200} />
+        : slug === 'servidor-mcp' || slug === 'dashboard-equipos-medicos'
+          ? <ProjectArt slug={slug} />
+          : figure && <Image class="diagram" src={figure} alt="" />}
+    </div>
+    <div>
+      <ProjectCategory project={item} {lang} />
+      <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+      <p>{description}</p>
+      <div class="links">
+        <span>{tools.join(' · ')}</span>
+        {repo && <RepoLink {repo} {title} {lang} />}
+        {report && <ReportLink {report} {lang} size={home ? 18 : undefined} />}
+      </div>
+    </div>
+  </article>
+})}
+<style>
+  article {display:grid;grid-template-columns:19% 1fr;align-items:center;gap:3.6%;border-bottom:1px solid var(--border);padding:28px 0;position:relative}
+  .art :global(img) {display:block;width:100%;border-radius:7px}
+  .art :global(.campus) {filter:grayscale(1)}
+  :global([data-theme=dark]) .art :global(.diagram) {filter:invert(.94) hue-rotate(180deg) saturate(.8)}
+  h3 {margin:0;font-size:clamp(1.18rem,2.3vw,1.43rem);font-weight:570;letter-spacing:-.037em;line-height:1.28;text-wrap:balance}
+  h3 a {color:var(--text);text-decoration:none}
+  h3 a::after {content:'';position:absolute;inset:0}
+  h3 a:hover {color:var(--accent)}
+  p {margin:8px 0 14px;max-width:40rem;color:var(--muted);letter-spacing:-.009em;line-height:1.55;text-wrap:pretty}
+  .links {display:flex;align-items:center;gap:9px 22px;flex-wrap:wrap}
+  span {font:400 .82rem/1.5 var(--mono);color:var(--muted)}
+  @media(max-width:660px){
+    article {display:block;padding:24px 0}
+    .art {float:right;width:24%;margin:1px 0 8px 12px}
+    p {font-size:1rem;line-height:1.55}
+    span {font-size:.79rem}
+  }
+</style>

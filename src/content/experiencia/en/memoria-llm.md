@@ -16,7 +16,6 @@ metrics:
     label: 'VRAM to run it'
   - value: '99.1%'
     label: 'justifications without hallucinations'
-type: experiencia
 privateRepo: true
 report: '/docs/memoria-lukas-estay.pdf'
 home: true

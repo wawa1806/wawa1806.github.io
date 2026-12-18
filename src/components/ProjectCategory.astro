@@ -1,0 +1,20 @@
+---
+import { formatDate, useTranslations, type Lang } from '../i18n/ui';
+import type { PortfolioEntry } from '../lib/content';
+
+interface Props {
+  project: PortfolioEntry;
+  lang: Lang;
+}
+const { project, lang } = Astro.props;
+const { category, date, status } = project.data;
+const parts = (category || formatDate(date, lang)).split(' · ');
+if (status === 'en-curso') parts.push(useTranslations(lang)('project.status.en-curso'));
+const label = parts
+  .map(part => part === 'LLMs' ? part : part.toLocaleUpperCase(lang))
+  .join(' · ');
+---
+<div class="eyebrow category">{label}</div>
+<style>
+  .category {margin-bottom:7px;text-transform:none;letter-spacing:.065em}
+</style>

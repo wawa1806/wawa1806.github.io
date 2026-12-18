@@ -1,50 +1,25 @@
 ---
-// Listado de proyectos: destacados con diagrama y el resto en filas compactas.
+import Projects from '../components/Projects.astro';
 import Base from '../layouts/Base.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import { useTranslations, type Lang } from '../i18n/ui';
 import { getProjects } from '../lib/content';
 
-interface Props {
-  lang: Lang;
-}
-
+interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const projects = await getProjects(lang);
-const featured = projects.filter((p) => p.data.featured);
-const others = projects.filter((p) => !p.data.featured);
+const rest = (await getProjects(lang)).filter(p => !p.data.featured);
 ---
-
 <Base lang={lang} route="projects" title={t('projects.title')}>
   <div class="container page">
     <header class="page-head">
-      <p class="eyebrow">{t('projects.eyebrow')}</p>
       <h1>{t('projects.title')}</h1>
       <p>{t('projects.intro')}</p>
     </header>
-
-    <h2 class="eyebrow list-title">{t('projects.featured')}</h2>
     <hr class="divider" />
-    {featured.map((project, i) => <ProjectRow project={project} lang={lang} number={i + 1} eager={i < 2} />)}
-
-    {
-      others.length > 0 && (
-        <>
-          <h2 class="eyebrow list-title">{t('projects.others')}</h2>
-          <hr class="divider" />
-          {others.map((project, i) => (
-            <ProjectRow project={project} lang={lang} number={featured.length + i + 1} compact />
-          ))}
-        </>
-      )
-    }
+    <Projects lang={lang} />
+    <h2>{t('projects.others')}</h2>
+    {rest.map(project=><ProjectRow project={project} lang={lang} compact />)}
   </div>
 </Base>
-
-<style>
-  .list-title {
-    margin: 3rem 0 0.75rem;
-    font-weight: 400;
-  }
-</style>
+<style>h2{font:620 2rem var(--font);letter-spacing:-.04em;margin-top:4rem}</style>
