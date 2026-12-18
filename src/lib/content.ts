@@ -19,16 +19,9 @@ export const getProjects = (lang: Lang) => getEntries(lang, 'proyecto');
 /** Memoria y práctica (página Experiencia). */
 export const getExperience = (lang: Lang) => getEntries(lang, 'experiencia');
 
-/**
- * Páginas de caso (/proyectos/<slug>/). Por ahora apagadas: las filas enlazan
- * a GitHub. El texto de cada caso sigue en su archivo .md; para volver a
- * publicarlas basta con poner esto en true.
- */
-export const CASE_STUDIES_ENABLED = false;
-
 /** Un proyecto tiene página propia solo si su archivo trae texto bajo el encabezado. */
 export function hasCaseStudy(project: { body?: string }) {
-  return CASE_STUDIES_ENABLED && Boolean(project.body?.trim());
+  return Boolean(project.body?.trim());
 }
 
 const statusOrder = { actual: 0, terminado: 1, pendiente: 2 } as const;

@@ -1,12 +1,5 @@
 ---
-// Fila de proyecto o experiencia (diseño de Figma): número · imagen · resumen · íconos.
-// A la derecha van los íconos: GitHub (al repositorio) y, si hay informe, PDF.
-// `number` es opcional: en el inicio las filas van sin número.
-// `compact` quita la imagen (listas secundarias).
-// `eager` carga la imagen de inmediato: úsalo en las filas que se ven al abrir
-// la página (above the fold). Las demás quedan en lazy (se cargan al acercarse).
 import { Image } from 'astro:assets';
-import Icon from './Icon.astro';
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, splitId, url, useTranslations, type Lang } from '../i18n/ui';
 import { hasCaseStudy } from '../lib/content';
@@ -14,257 +7,36 @@ import { hasCaseStudy } from '../lib/content';
 interface Props {
   project: CollectionEntry<'proyectos'>;
   lang: Lang;
-  number?: number; // posición en la lista, para "01", "02"…
   compact?: boolean;
   eager?: boolean;
 }
-
-const { project, lang, number, compact = false, eager = false } = Astro.props;
+const { project, lang, compact, eager } = Astro.props;
 const t = useTranslations(lang);
-const { title, category, summary, date, status, stack, repo, privateRepo, report, figure, type } = project.data;
+const { title, category, summary, date, status, repo, report, figure } = project.data;
 const { slug } = splitId(project.id);
-// Las páginas de caso están apagadas por ahora (ver lib/content.ts): el título queda sin enlace.
-const caseHref = hasCaseStudy(project) ? url(lang, 'projects', slug) : undefined;
-const showFigure = !compact && figure;
-const isPhoto = type === 'experiencia'; // las fotos llevan un velo azul encima
-const hasSide = status === 'en-curso' || Boolean(repo || privateRepo || report);
+const href = hasCaseStudy(project) ? url(lang, 'projects', slug) : repo;
 ---
-
-<article class:list={['row', { compact, 'no-figure': !showFigure, 'no-number': number === undefined }]}>
-  {number !== undefined && <span class="number">{String(number).padStart(2, '0')}</span>}
-
-  {
-    showFigure && (
-      <div class:list={['figure', { photo: isPhoto }]}>
-        <Image
-          src={figure}
-          alt=""
-          width={276}
-          height={145}
-          densities={[1, 2]}
-          fit="cover"
-          loading={eager ? 'eager' : 'lazy'}
-        />
-      </div>
-    )
-  }
-
-  <div class="body">
-    <p class="eyebrow small">{category ?? formatDate(date, lang)}</p>
-    <h3>
-      {caseHref ? <a href={caseHref}>{title}</a> : title}
-    </h3>
-    <p class="summary">{summary}</p>
-    <ul class="tags" aria-label={t('project.stack')}>
-      {stack.slice(0, compact ? 4 : 5).map((s) => <li class="tag">{s}</li>)}
-    </ul>
-  </div>
-
-  <div class:list={['side', { empty: !hasSide }]}>
-    {status === 'en-curso' && <span class="badge">{t('project.status.en-curso')}</span>}
-    {repo && (
-      <a class="icon-btn" href={repo} aria-label={`${t('project.github')}: ${title}`} title={t('project.github')}>
-        <Icon name="github" size={18} />
-      </a>
-    )}
-    {!repo && privateRepo && (
-      <span class="icon-btn disabled" role="img" aria-label={t('project.private')} title={t('project.private')}>
-        <Icon name="github" size={18} />
-      </span>
-    )}
-    {report && (
-      <a
-        class="icon-btn"
-        href={report}
-        target="_blank"
-        rel="noopener"
-        aria-label={`${t('project.pdf')}: ${title}`}
-        title={t('project.pdf')}
-      >
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path
-            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linejoin="round"></path>
-          <text x="12" y="17.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="currentColor"
-            font-family="ui-sans-serif, system-ui, sans-serif">PDF</text>
-        </svg>
-      </a>
-    )}
+<article>
+  {!compact && figure && <Image src={figure} alt="" width={320} height={200} loading={eager?'eager':'lazy'}/>}
+  <div>
+    <div class="meta">
+      <span>{category ?? formatDate(date,lang)}</span>
+      {status==='en-curso' && <span> · {t('project.status.en-curso')}</span>}
+    </div>
+    <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+    <p>{summary}</p>
+    {repo && <a href={repo}>{t('project.repo')}</a>}
+    {report && <a href={report} target="_blank" rel="noopener">{lang==='es'?'Memoria (PDF)':'Thesis (PDF)'}</a>}
   </div>
 </article>
-
 <style>
-  .row {
-    position: relative;
-    display: grid;
-    grid-template-columns: 33px 276px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 30px;
-    padding-block: 21px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .row.no-figure {
-    grid-template-columns: 33px minmax(0, 1fr) auto;
-  }
-
-  .row.no-number {
-    grid-template-columns: 276px minmax(0, 1fr) auto;
-  }
-
-  .row.no-number.no-figure {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .number {
-    font-family: var(--mono);
-    color: var(--accent);
-    font-size: 0.8125rem;
-    letter-spacing: 0.05em;
-  }
-
-  .figure {
-    position: relative;
-    width: 276px;
-    height: 145px;
-  }
-
-  .figure :global(img) {
-    display: block;
-    width: 276px;
-    height: 145px;
-    object-fit: cover;
-  }
-
-  /* Velo azul sobre las fotos (rgba(102,125,237,0.4) en Figma). */
-  .figure.photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgb(102 125 237 / 0.4);
-  }
-
-  .body {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .eyebrow.small {
-    font-size: 0.6875rem;
-    letter-spacing: 0.07em;
-  }
-
-  h3 {
-    margin: 0;
-    font-size: 1.75rem; /* 28 px */
-    line-height: 34px;
-    letter-spacing: -0.03em;
-  }
-
-  .compact h3 {
-    font-size: 1.25rem;
-    line-height: 1.3;
-  }
-
-  h3 a {
-    color: var(--text);
-    text-decoration: none;
-  }
-
-  /* Si hay página de caso, el enlace del título cubre toda la fila. */
-  h3 a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
-
-  .row:hover h3 a {
-    color: var(--accent);
-  }
-
-  .summary {
-    margin: 0;
-    max-width: 630px;
-    color: var(--muted);
-    font-size: 0.9375rem;
-    line-height: 23px;
-  }
-
-  .tags {
-    padding-top: 3px;
-  }
-
-  /* Columna derecha: estado + íconos (por encima del enlace de la fila). */
-  .side {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    min-width: 80px; /* ancho fijo: así todas las filas alinean su texto igual */
-  }
-
-  .icon-btn {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    color: var(--muted);
-    transition:
-      color 0.15s,
-      border-color 0.15s;
-  }
-
-  a.icon-btn:hover,
-  a.icon-btn:focus-visible {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-
-  .icon-btn.disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-
-  @media (max-width: 860px) {
-    .row,
-    .row.no-figure,
-    .row.no-number,
-    .row.no-number.no-figure {
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .number {
-      display: none;
-    }
-
-    .figure,
-    .figure :global(img) {
-      width: 100%;
-      max-width: 420px;
-      height: auto;
-      aspect-ratio: 276 / 145;
-    }
-
-    .side {
-      justify-content: flex-start;
-    }
-
-    .side.empty {
-      display: none;
-    }
-
-    h3 {
-      font-size: 1.375rem;
-      line-height: 1.25;
-    }
-  }
+  article{padding:26px 0;border-bottom:1px solid var(--border);display:flex;gap:32px;align-items:center}
+  article :global(img){width:24%;border-radius:7px;filter:grayscale(1)}
+  .meta{font:400 .82rem/1.5 var(--mono);color:var(--muted)}
+  h3{margin:7px 0;font-weight:580;font-size:1.3rem;letter-spacing:-.03em;line-height:1.3}
+  p{color:var(--muted);max-width:47rem;margin:0}
+  h3 a{color:var(--text);text-decoration:none}
+  h3 a:hover{color:var(--accent)}
+  div>a{display:inline-block;margin-top:10px;font-size:.9rem}
+  @media(max-width:680px){article{display:block}article :global(img){width:150px;margin-bottom:16px}}
 </style>

@@ -24,7 +24,7 @@ export const routes = {
 } as const;
 export type RouteKey = keyof typeof routes;
 
-/** URL interna de una página: url('en', 'projects', 'memoria-llm') → /en/projects/memoria-llm/ */
+/** URL interna de una página: url('en', 'projects', 'memoria-llm') /en/projects/memoria-llm/ */
 export function url(lang: Lang, route: RouteKey, slug?: string): string {
   const path = [routes[route][lang], slug].filter(Boolean).join('/');
   return getRelativeLocaleUrl(lang, path);
@@ -41,17 +41,16 @@ const ui = {
     'theme.toggle': 'Cambiar tema claro/oscuro',
     'lang.switch': 'Read in English',
     'home.hello': '¡Hola, soy Lukas!',
-    'home.role': 'Ingeniero Civil Biomédico · IA/ML Engineer',
-    'home.intro':
-      'Titulado en 2026 de la Universidad de Concepción. Durante mi formación me enfoqué bastante en las áreas de Machine Learning y LLMs. Esto llevó a que realizara mi trabajo de memoria de título en el entrenamiento de un LLM pequeño para la clasificación y justificación del riesgo de mortalidad en pacientes en una lista de espera quirúrgica. Actualmente me encuentro en búsqueda de mi primera oportunidad laboral y me sigo especializando de manera autodidacta en las áreas de Machine Learning e IA.',
+    'home.role': 'AI/ML Engineer',
+    'home.intro': 'Entreno y evalúo modelos de lenguaje, desarrollo herramientas para agentes de IA y construyo pipelines de datos en Python.',
     'home.cta.about': 'Sobre mí',
     'home.cta.contact': 'Escríbeme',
     'home.experience.title': 'Experiencia',
     'home.projects.title': 'Proyectos',
-    'home.more': 'Ver más →',
+    'home.more': 'Ver más',
     'home.profile.eyebrow': 'Perfil',
     'home.now': 'En qué estoy ahora',
-    'home.now.more': 'Más detalles →',
+    'home.now.more': 'Más detalles',
     'experience.eyebrow': 'Memoria y práctica',
     'experience.title': 'Experiencia',
     'projects.eyebrow': 'Trabajo seleccionado',
@@ -66,9 +65,9 @@ const ui = {
     'project.github': 'Ver el código en GitHub',
     'project.private': 'Repositorio privado (por ahora no es público)',
     'project.pdf': 'Abrir el informe de la memoria (PDF)',
-    'project.back': '← Volver a proyectos',
+    'project.back': 'Volver a proyectos',
     'project.stack': 'Stack',
-    'project.read': 'Leer caso →',
+    'project.read': 'Leer caso',
     'now.projects': 'Proyectos en curso',
     'now.reading': 'Lecturas y cursos',
     'now.updated': 'Actualizado',
@@ -95,17 +94,16 @@ const ui = {
     'theme.toggle': 'Toggle light/dark theme',
     'lang.switch': 'Leer en español',
     'home.hello': "Hi, I'm Lukas!",
-    'home.role': 'Biomedical Engineer · AI/ML Engineer',
-    'home.intro':
-      "I graduated in 2026 from Universidad de Concepción (Chile). During my studies I focused heavily on machine learning and LLMs, which led me to write my thesis on training a small LLM to classify and justify the mortality risk of patients on a surgical waiting list. I'm currently looking for my first job, and I keep specializing in machine learning and AI through self-directed study.",
+    'home.role': 'AI/ML Engineer',
+    'home.intro': 'I train and evaluate language models, build tools for AI agents and develop data pipelines in Python.',
     'home.cta.about': 'About me',
     'home.cta.contact': 'Get in touch',
     'home.experience.title': 'Experience',
     'home.projects.title': 'Projects',
-    'home.more': 'See more →',
+    'home.more': 'See more',
     'home.profile.eyebrow': 'Profile',
     'home.now': "What I'm doing now",
-    'home.now.more': 'More details →',
+    'home.now.more': 'More details',
     'experience.eyebrow': 'Thesis and internship',
     'experience.title': 'Experience',
     'projects.eyebrow': 'Selected work',
@@ -120,9 +118,9 @@ const ui = {
     'project.github': 'View the code on GitHub',
     'project.private': 'Private repository (not public for now)',
     'project.pdf': 'Open the thesis report (PDF)',
-    'project.back': '← Back to projects',
+    'project.back': 'Back to projects',
     'project.stack': 'Stack',
-    'project.read': 'Read case study →',
+    'project.read': 'Read case study',
     'now.projects': 'Ongoing projects',
     'now.reading': 'Reading and courses',
     'now.updated': 'Updated',
@@ -143,12 +141,12 @@ const ui = {
 
 export type UiKey = keyof (typeof ui)['es'];
 
-/** Devuelve la función t() para un idioma: t('nav.projects') → 'Proyectos' */
+/** Devuelve la función t() para un idioma: t('nav.projects') 'Proyectos' */
 export function useTranslations(lang: Lang) {
   return (key: UiKey): string => ui[lang][key] ?? ui[defaultLang][key];
 }
 
-/** Fecha legible: formatDate(fecha, 'es') → 'agosto de 2026' */
+/** Fecha legible: formatDate(fecha, 'es') 'agosto de 2026' */
 export function formatDate(date: Date, lang: Lang): string {
   return new Intl.DateTimeFormat(lang === 'es' ? 'es-CL' : 'en-US', {
     year: 'numeric',
@@ -157,7 +155,7 @@ export function formatDate(date: Date, lang: Lang): string {
   }).format(date);
 }
 
-/** Separa el id de un archivo de contenido: 'es/memoria-llm' → { lang: 'es', slug: 'memoria-llm' } */
+/** Separa el id de un archivo de contenido: 'es/memoria-llm' { lang: 'es', slug: 'memoria-llm' } */
 export function splitId(id: string): { lang: Lang; slug: string } {
   const [lang, ...rest] = id.split('/');
   return { lang: lang as Lang, slug: rest.join('/') };

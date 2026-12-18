@@ -3,8 +3,6 @@ title: 'Now'
 updated: 2026-12-08
 ---
 
-- **Looking for my first job** as an AI/ML Engineer, the areas that interest me most. That said, I can also work as a Biomedical Engineer without any problem.
+I'm looking for my first role as an **AI/ML Engineer**. I'm interested in model training and evaluation, AI agents and data engineering.
 
-- **Strengthening my fundamentals in machine learning and AI engineering.**
-
-- **Building personal projects** to reinforce what I know and keep learning.
+I'm implementing neural networks in Python and practicing with PyTorch and scikit-learn. Here are the projects and resources I'm working through.

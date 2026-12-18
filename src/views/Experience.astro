@@ -23,6 +23,6 @@ const items = await getExperience(lang);
     </header>
     <hr class="divider" />
     {/* Las dos filas se ven al abrir la página: sus fotos se cargan de inmediato. */}
-    {items.map((item, i) => <ProjectRow project={item} lang={lang} number={i + 1} eager={i < 2} />)}
+    {items.map((item, i) => <ProjectRow project={item} lang={lang} eager={i < 2} />)}
   </div>
 </Base>

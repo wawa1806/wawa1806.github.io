@@ -1,7 +1,7 @@
 ---
 title: 'A local LLM that classifies and explains mortality risk on a surgical waiting list'
 category: 'LLMs · Machine learning'
-summary: 'Undergraduate thesis: LoRA fine-tuning of Qwen3.5-4B on a consumer GPU. It classifies risk (Low, Medium, High), justifies each decision, and outperforms two models with more than 100B parameters.'
+summary: 'Undergraduate thesis: LoRA fine-tuning of Qwen3.5-4B on a consumer GPU using synthetic data. It classifies risk (Low, Medium, High), justifies each decision, and outperforms two models with more than 100B parameters.'
 date: 2026-08-01
 status: terminado
 order: 1

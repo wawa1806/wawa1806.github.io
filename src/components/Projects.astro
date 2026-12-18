@@ -1,0 +1,64 @@
+---
+import ProjectArt from './ProjectArt.astro';
+import { getProjects, getExperience } from '../lib/content';
+import { splitId, url, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; section?: "experience" | "projects" }
+const { lang, section = 'projects' } = Astro.props;
+const es=lang==='es';
+const all = section === 'experience' ? await getExperience(lang) : await getProjects(lang);
+const featured = [
+  {
+    slug: 'servidor-mcp',
+    title: es?'Servidor MCP con confirmación humana':'MCP server with human approval',
+    description: es?'Un agente propone transferencias simuladas. El servidor comprueba los datos y pide autorización antes de ejecutarlas.':'An agent proposes simulated transfers. The server checks the inputs and asks for approval before executing them.',
+    tools: ['Python','MCP SDK','pytest']
+  },
+  {
+    slug: 'memoria-llm',
+    title: es?'Ajuste y evaluación de un LLM local':'Fine-tuning and evaluating a local LLM',
+    description: es?'Ajusté Qwen3.5-4B con LoRA. En 441 casos sintéticos, el F1 macro pasó de 0,368 con el modelo base sin ejemplos a 0,877.':'I fine-tuned Qwen3.5-4B with LoRA. On 441 synthetic cases, macro-F1 improved from 0.368 for the zero-shot base model to 0.877.',
+    tools: ['PyTorch','Hugging Face','LoRA']
+  },
+  {
+    slug: 'dashboard-equipos-medicos',
+    title: es?'Análisis de costos de mantenimiento':'Maintenance cost analysis',
+    description: es?'Construí un pipeline para simular 2.000 equipos y analizar sus costos en Power BI. El 3,5 % de los equipos concentró el 51 % del gasto.':'I built a pipeline to simulate 2,000 devices and analyze their costs in Power BI. Just 3.5% of devices accounted for 51% of spending.',
+    tools: ['Python','Power BI','GitHub Actions']
+  }
+];
+---
+{featured.map(({slug,title,description,tools})=>{
+  const item=all.find(i=>splitId(i.id).slug===slug);
+  if (!item) return null;
+  const {repo,report}=item.data;
+  return <article>
+    <div class="art"><ProjectArt slug={slug}/></div>
+    <div>
+      <h3><a href={url(lang,'projects',slug)}>{title}</a></h3>
+      <p>{description}</p>
+      <div class="links">
+        <span>{tools.join(' · ')}</span>
+        {repo && <a href={repo} aria-label={`GitHub · ${title}`}>GitHub</a>}
+        {report && <a href={report} target="_blank" rel="noopener">{es?'Memoria (PDF)':'Thesis (PDF)'}</a>}
+      </div>
+    </div>
+  </article>
+})}
+<style>
+  article {display:grid;grid-template-columns:19% 1fr;align-items:center;gap:3.6%;border-bottom:1px solid var(--border);padding:28px 0;position:relative}
+  h3 {margin:0;font-size:clamp(1.18rem,2.3vw,1.43rem);font-weight:570;letter-spacing:-.037em;line-height:1.28}
+  h3 a {color:var(--text);text-decoration:none}
+  h3 a::after {content:'';position:absolute;inset:0}
+  h3 a:hover {color:var(--accent)}
+  p {margin:8px 0 14px;max-width:40rem;color:var(--muted);letter-spacing:-.009em;line-height:1.55;text-wrap:pretty}
+  .links {display:flex;align-items:center;gap:9px 22px;flex-wrap:wrap}
+  span {font:400 .82rem/1.5 var(--mono);color:var(--muted)}
+  .links a {position:relative;z-index:1;font-size:.88rem;font-weight:510;text-decoration:none}
+  .links a:hover {text-decoration:underline}
+  @media(max-width:660px){
+    article {display:block;padding:24px 0}
+    .art {float:right;width:24%;margin:1px 0 8px 12px}
+    p {font-size:1rem;line-height:1.55}
+    span {font-size:.79rem}
+  }
+</style>
