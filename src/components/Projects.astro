@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import RepoLink from './RepoLink.astro';
+import ReportLink from './ReportLink.astro';
 import ProjectArt from './ProjectArt.astro';
 import ProjectCategory from './ProjectCategory.astro';
 import { experienceHref, getProjects, getExperience } from '../lib/content';
@@ -57,7 +58,7 @@ const entries = all.filter(item => home ? item.data.home : item.data.featured);
       <div class="links">
         <span>{tools.join(' · ')}</span>
         {repo && <RepoLink {repo} {title} {lang} />}
-        {report && <a href={report} target="_blank" rel="noopener">{es?'Memoria (PDF)':'Thesis (PDF)'}</a>}
+        {report && <ReportLink {report} {lang} />}
       </div>
     </div>
   </article>
@@ -74,8 +75,6 @@ const entries = all.filter(item => home ? item.data.home : item.data.featured);
   p {margin:8px 0 14px;max-width:40rem;color:var(--muted);letter-spacing:-.009em;line-height:1.55;text-wrap:pretty}
   .links {display:flex;align-items:center;gap:9px 22px;flex-wrap:wrap}
   span {font:400 .82rem/1.5 var(--mono);color:var(--muted)}
-  .links a {position:relative;z-index:1;font-size:.88rem;font-weight:510;text-decoration:none}
-  .links a:hover {text-decoration:underline}
   @media(max-width:660px){
     article {display:block;padding:24px 0}
     .art {float:right;width:24%;margin:1px 0 8px 12px}

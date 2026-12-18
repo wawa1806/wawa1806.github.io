@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { Lang } from '../i18n/ui';
 import ProjectCategory from './ProjectCategory.astro';
 import RepoLink from './RepoLink.astro';
+import ReportLink from './ReportLink.astro';
 import { experienceHref, type PortfolioEntry } from '../lib/content';
 
 interface Props {
@@ -24,7 +25,7 @@ const href = experienceHref(project);
       {repo && <RepoLink {repo} {title} {lang} />}
     </div>
     <p>{summary}</p>
-    {report && <a href={report} target="_blank" rel="noopener">{lang==='es'?'Memoria (PDF)':'Thesis (PDF)'}</a>}
+    {report && <div class="report"><ReportLink {report} {lang} /></div>}
   </div>
 </article>
 <style>
@@ -36,6 +37,6 @@ const href = experienceHref(project);
   h3 a{color:var(--text);text-decoration:none}
   h3 a::after{content:'';position:absolute;inset:0}
   h3 a:hover{color:var(--accent)}
-  div>a{position:relative;display:inline-block;margin-top:10px;font-size:.9rem}
+  .report{margin:10px 0 0 -6px}
   @media(max-width:680px){article{display:block}article :global(img){width:150px;margin-bottom:16px}}
 </style>

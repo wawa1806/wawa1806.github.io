@@ -97,7 +97,7 @@ const ui = {
     'lang.switch': 'Leer en español',
     'home.hello': "Hi, I'm Lukas!",
     'home.role': 'AI/ML Engineer · Biomedical Engineer',
-    'home.intro': 'I graduated from Universidad de Concepción in 2026. During my studies, I focused on machine learning and large language models. For my thesis, I trained a small language model to classify mortality risk for patients on a surgical waiting list and explain its predictions. I’m looking for my first professional role while continuing to study machine learning and AI independently.',
+    'home.intro': "I graduated in 2026 from Universidad de Concepción (Chile). During my studies I focused heavily on machine learning and LLMs, which led me to write my thesis on training a small LLM to classify and justify the mortality risk of patients on a surgical waiting list. I'm currently looking for my first job, and I keep specializing in machine learning and AI through self-directed study.",
     'home.cta.about': 'About me',
     'home.cta.contact': 'Get in touch',
     'home.experience.title': 'Experience',

@@ -1,7 +1,7 @@
 ---
 title: 'LLM local que clasifica y justifica el riesgo de mortalidad en lista de espera quirúrgica'
 category: 'LLMs · Machine learning'
-summary: 'Memoria de título: fine-tuning con LoRA de Qwen3.5-4B en una GPU de consumo, con datos sintéticos. Clasifica el riesgo (Bajo, Medio, Alto), justifica cada decisión y supera a dos modelos de más de 100B parámetros.'
+summary: 'Memoria de título: fine-tuning con LoRA de Qwen3.5-4B en una GPU de consumo. Clasifica el riesgo (Bajo, Medio, Alto), justifica cada decisión y supera a dos modelos de más de 100B parámetros.'
 date: 2026-08-01
 status: terminado
 order: 1
