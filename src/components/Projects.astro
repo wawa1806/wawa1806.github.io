@@ -1,7 +1,7 @@
 ---
 import ProjectArt from './ProjectArt.astro';
-import { getProjects, getExperience } from '../lib/content';
-import { splitId, url, type Lang } from '../i18n/ui';
+import { entryHref, getProjects, getExperience } from '../lib/content';
+import { splitId, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; section?: "experience" | "projects" }
 const { lang, section = 'projects' } = Astro.props;
 const es=lang==='es';
@@ -31,10 +31,11 @@ const featured = [
   const item=all.find(i=>splitId(i.id).slug===slug);
   if (!item) return null;
   const {repo,report}=item.data;
+  const href = entryHref(item);
   return <article>
     <div class="art"><ProjectArt slug={slug}/></div>
     <div>
-      <h3><a href={url(lang,'projects',slug)}>{title}</a></h3>
+      <h3>{href ? <a href={href}>{title}</a> : title}</h3>
       <p>{description}</p>
       <div class="links">
         <span>{tools.join(' · ')}</span>

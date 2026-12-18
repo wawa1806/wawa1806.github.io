@@ -24,7 +24,7 @@ export const routes = {
 } as const;
 export type RouteKey = keyof typeof routes;
 
-/** URL interna de una página: url('en', 'projects', 'memoria-llm') /en/projects/memoria-llm/ */
+/** URL interna de una página: url('en', 'experience', 'memoria-llm') /en/experience/memoria-llm/ */
 export function url(lang: Lang, route: RouteKey, slug?: string): string {
   const path = [routes[route][lang], slug].filter(Boolean).join('/');
   return getRelativeLocaleUrl(lang, path);
@@ -65,7 +65,7 @@ const ui = {
     'project.github': 'Ver el código en GitHub',
     'project.private': 'Repositorio privado (por ahora no es público)',
     'project.pdf': 'Abrir el informe de la memoria (PDF)',
-    'project.back': 'Volver a proyectos',
+    'experience.back': 'Volver a Experiencia',
     'project.stack': 'Stack',
     'project.read': 'Leer caso',
     'now.projects': 'Proyectos en curso',
@@ -118,7 +118,7 @@ const ui = {
     'project.github': 'View the code on GitHub',
     'project.private': 'Private repository (not public for now)',
     'project.pdf': 'Open the thesis report (PDF)',
-    'project.back': 'Back to projects',
+    'experience.back': 'Back to Experience',
     'project.stack': 'Stack',
     'project.read': 'Read case study',
     'now.projects': 'Ongoing projects',

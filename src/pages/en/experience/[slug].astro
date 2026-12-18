@@ -1,0 +1,12 @@
+---
+import ExperienceDetail from '../../../views/ExperienceDetail.astro';
+import { getExperiencePaths } from '../../../lib/content';
+
+export function getStaticPaths() {
+  return getExperiencePaths('en');
+}
+
+const { entry } = Astro.props;
+---
+
+<ExperienceDetail lang="en" entry={entry} />

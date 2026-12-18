@@ -1,11 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
-import { formatDate, splitId, url, useTranslations, type Lang } from '../i18n/ui';
-import { hasCaseStudy } from '../lib/content';
+import { formatDate, useTranslations, type Lang } from '../i18n/ui';
+import { entryHref, type PortfolioEntry } from '../lib/content';
 
 interface Props {
-  project: CollectionEntry<'proyectos'>;
+  project: PortfolioEntry;
   lang: Lang;
   compact?: boolean;
   eager?: boolean;
@@ -13,8 +12,7 @@ interface Props {
 const { project, lang, compact, eager } = Astro.props;
 const t = useTranslations(lang);
 const { title, category, summary, date, status, repo, report, figure } = project.data;
-const { slug } = splitId(project.id);
-const href = hasCaseStudy(project) ? url(lang, 'projects', slug) : repo;
+const href = entryHref(project);
 ---
 <article>
   {!compact && figure && <Image src={figure} alt="" width={320} height={200} loading={eager?'eager':'lazy'}/>}
@@ -30,13 +28,14 @@ const href = hasCaseStudy(project) ? url(lang, 'projects', slug) : repo;
   </div>
 </article>
 <style>
-  article{padding:26px 0;border-bottom:1px solid var(--border);display:flex;gap:32px;align-items:center}
+  article{position:relative;padding:26px 0;border-bottom:1px solid var(--border);display:flex;gap:32px;align-items:center}
   article :global(img){width:24%;border-radius:7px;filter:grayscale(1)}
   .meta{font:400 .82rem/1.5 var(--mono);color:var(--muted)}
   h3{margin:7px 0;font-weight:580;font-size:1.3rem;letter-spacing:-.03em;line-height:1.3}
   p{color:var(--muted);max-width:47rem;margin:0}
   h3 a{color:var(--text);text-decoration:none}
+  h3 a::after{content:'';position:absolute;inset:0}
   h3 a:hover{color:var(--accent)}
-  div>a{display:inline-block;margin-top:10px;font-size:.9rem}
+  div>a{position:relative;display:inline-block;margin-top:10px;font-size:.9rem}
   @media(max-width:680px){article{display:block}article :global(img){width:150px;margin-bottom:16px}}
 </style>

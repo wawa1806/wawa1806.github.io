@@ -1,27 +1,32 @@
 // Consultas al contenido, filtradas por idioma y ordenadas.
 // Las páginas las usan en vez de llamar a getCollection() directamente.
-import { getCollection, getEntry } from 'astro:content';
-import { splitId, type Lang } from '../i18n/ui';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { splitId, url, type Lang } from '../i18n/ui';
 
-async function getEntries(lang: Lang, type: 'proyecto' | 'experiencia') {
-  const all = await getCollection(
-    'proyectos',
-    ({ id, data }) => splitId(id).lang === lang && data.type === type,
-  );
-  return all.sort(
+export type PortfolioEntry = CollectionEntry<'proyectos' | 'experiencia'>;
+
+async function getEntries<C extends 'proyectos' | 'experiencia'>(lang: Lang, collection: C) {
+  const entries = await getCollection(collection, ({ id }) => splitId(id).lang === lang);
+  return entries.sort(
     (a, b) => a.data.order - b.data.order || b.data.date.getTime() - a.data.date.getTime(),
   );
 }
 
-/** Proyectos (página Proyectos). */
-export const getProjects = (lang: Lang) => getEntries(lang, 'proyecto');
-
-/** Memoria y práctica (página Experiencia). */
+export const getProjects = (lang: Lang) => getEntries(lang, 'proyectos');
 export const getExperience = (lang: Lang) => getEntries(lang, 'experiencia');
 
-/** Un proyecto tiene página propia solo si su archivo trae texto bajo el encabezado. */
-export function hasCaseStudy(project: { body?: string }) {
-  return Boolean(project.body?.trim());
+export async function getExperiencePaths(lang: Lang) {
+  const entries = await getExperience(lang);
+  return entries.map((entry) => ({
+    params: { slug: splitId(entry.id).slug },
+    props: { entry },
+  }));
+}
+
+export function entryHref(entry: PortfolioEntry) {
+  if (entry.collection === 'proyectos') return entry.data.repo;
+  const { lang, slug } = splitId(entry.id);
+  return url(lang, 'experience', slug);
 }
 
 const statusOrder = { actual: 0, terminado: 1, pendiente: 2 } as const;

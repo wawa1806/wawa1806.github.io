@@ -6,7 +6,6 @@ date: 2026-02-28
 status: terminado
 order: 2
 stack: ['Python', 'Excel', 'Google Apps Script']
-type: experiencia
 figure: '../../../assets/experiencia/hospital.jpg'
 ---
 

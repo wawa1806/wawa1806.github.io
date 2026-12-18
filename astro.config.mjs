@@ -11,6 +11,14 @@ export default defineConfig({
   // (`<a>uno</a> <a>dos</a>` quedaría "unodos"). `true` mantiene el comportamiento clásico.
   compressHTML: true,
 
+  // Mantener los enlaces compartidos antes de separar Experiencia de Proyectos.
+  redirects: {
+    '/proyectos/memoria-llm': '/experiencia/memoria-llm/',
+    '/proyectos/practica-hospital': '/experiencia/practica-hospital/',
+    '/en/projects/memoria-llm': '/en/experience/memoria-llm/',
+    '/en/projects/practica-hospital': '/en/experience/practica-hospital/',
+  },
+
   i18n: {
     defaultLocale: 'es', // español en la raíz: /proyectos/
     locales: ['es', 'en'], // inglés con prefijo: /en/projects/
