@@ -2,11 +2,7 @@
 title: 'About me'
 ---
 
-I’m interested in **how a model behaves when its data or instructions change**. When I train language models, I compare them with simpler alternatives and study where they fail.
-
-I also build tools for AI agents. In my MCP server I used simulated accounts to test a specific requirement. If a person declines or cancels a transfer, the agent must leave the balances untouched.
-
-I graduated in Biomedical Engineering from Universidad de Concepción in 2026 with highest distinction (6.3/7.0).
+I’m a biomedical engineer who graduated from Universidad de Concepción. From the start of my degree, it felt almost magical that a machine could learn from data, detect patterns and make predictions about real-world problems. Learning how the design of artificial neural networks draws on the way neurons work made me even more curious. In 2023, in the wake of ChatGPT’s release, my interest grew. I later took computer science courses including “Pattern Recognition and Machine Learning” with Professor Rosa Figueroa and “Generative Artificial Intelligence” with Professor Carlos Navarrete. That path led me to train a small language model for my undergraduate thesis. The model classifies mortality risk for patients on a surgical waiting list and explains its predictions. In August 2026, I defended my thesis and received the highest possible grade (7.0). I graduated with highest distinction and a final grade of 6.3/7.0 (≈ 3.6/4.0 GPA).
 
 ## Experience
 

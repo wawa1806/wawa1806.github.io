@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Projects from '../components/Projects.astro';
+import RecentEvents from '../components/RecentEvents.astro';
 import ReadingCover from '../components/ReadingCover.astro';
 import photo from '../assets/lukas.png';
 import { getReadings } from '../lib/content';
@@ -60,6 +61,7 @@ const current = (await getReadings()).filter(({ data }) => data.status === 'actu
           </li>
         ))}
       </ul>
+      <RecentEvents lang={lang} heading="h3" />
     </section>
   </div>
 </Base>
