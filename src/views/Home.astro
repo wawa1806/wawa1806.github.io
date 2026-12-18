@@ -10,6 +10,7 @@ import { site, url, useTranslations, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const roleParts = t('home.role').split(' · ');
 const current = (await getReadings()).filter(({ data }) => data.status === 'actual');
 ---
 <Base lang={lang} route="home">
@@ -17,16 +18,25 @@ const current = (await getReadings()).filter(({ data }) => data.status === 'actu
     <section class="intro">
       <div class="identity">
         <h1>{site.name}</h1>
-        <p class="role">{t('home.role')}</p>
+        {/* Cada parte del rol va en un <span> que no se corta por dentro, y el "·" queda
+            pegado a la parte anterior: así, si no cabe en una línea, corta después del "·". */}
+        <p class="role">
+          {roleParts.map((part, i) => (
+            <>{i > 0 && ' '}<span class="nowrap">{part}{i < roleParts.length - 1 && ' ·'}</span></>
+          ))}
+        </p>
       </div>
       <img src={photo.src} width="300" height="376" alt={site.name} fetchpriority="high" />
       <p class="summary">{t('home.hello') + '\n' + t('home.intro')}</p>
+      <div class="actions">
       <a class="btn btn-primary" href={`mailto:${site.email}`}>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
           <rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>
         </svg>
         {t('home.cta.contact')}
       </a>
+      <a class="btn" href={url(lang, 'about')}>{t('home.cta.about')} <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="block" id="experiencia" aria-labelledby="experience-heading">
       <div class="heading">
@@ -74,7 +84,7 @@ const current = (await getReadings()).filter(({ data }) => data.status === 'actu
     align-items: center;
     padding-block: clamp(52px, 6vw, 82px);
   }
-  .identity, .summary, .btn { grid-column: 1 }
+  .identity, .summary, .actions { grid-column: 1 }
   .intro img {
     width: 100%;
     max-width: 204px;
@@ -109,7 +119,9 @@ const current = (await getReadings()).filter(({ data }) => data.status === 'actu
     margin: 17px 0 26px;
     text-wrap: pretty;
   }
-  .btn { justify-self: start; font-size: .92rem }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-self: start }
+  .btn { font-size: .92rem }
+  .nowrap { white-space: nowrap }
   .block { border-top: 1px solid var(--border); padding-bottom: clamp(42px,5vw,68px) }
   .heading {
     display: flex;
@@ -140,7 +152,8 @@ const current = (await getReadings()).filter(({ data }) => data.status === 'actu
   }
   @media (max-width: 760px) {
     .intro { grid-template-columns: minmax(0,1fr) 23%; column-gap: 5%; padding-block: 38px 44px }
-    .summary { grid-column: 1/-1; margin: 19px 0 }
+    .summary, .actions { grid-column: 1/-1 }
+    .summary { margin: 19px 0 }
     .intro img { grid-row: 1; max-width: 132px }
     h1 { font-size: clamp(2.125rem,10vw,3.6rem); margin-bottom: 8px }
     .role { font-size: clamp(1rem, 4.5vw, 1.2rem) }

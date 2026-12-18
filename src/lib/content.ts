@@ -49,6 +49,8 @@ export async function getPage(lang: Lang, name: 'sobre-mi' | 'ahora') {
 }
 
 // En Sobre mí se añaden las nuevas participaciones al final de la lista.
+// OJO: busca el título exacto "## Participación" / "## Involvement" en sobre-mi.md.
+// Si se renombra esa sección, hay que cambiar `heading` aquí también (si no, el build falla).
 export async function getRecentEvents(lang: Lang) {
   const about = await getPage(lang, 'sobre-mi');
   const heading = lang === 'es' ? 'Participación' : 'Involvement';

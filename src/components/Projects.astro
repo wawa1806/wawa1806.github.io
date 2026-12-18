@@ -8,40 +8,15 @@ import { experienceHref, getProjects, getExperience } from '../lib/content';
 import { splitId, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; section?: "experience" | "projects"; home?: boolean }
 const { lang, section = 'projects', home = false } = Astro.props;
-const es=lang==='es';
 const all = section === 'experience' ? await getExperience(lang) : await getProjects(lang);
-const highlights: Record<string, {title?: string; description: string; tools?: string[]}> = {
-  'memoria-llm': {
-    description: es ? 'Ajusté Qwen3.5-4B con LoRA. En 441 casos sintéticos, el F1 macro pasó de 0,368 con el modelo base sin ejemplos a 0,877.' : 'I fine-tuned Qwen3.5-4B with LoRA. On 441 synthetic cases, macro-F1 improved from 0.368 for the zero-shot base model to 0.877.',
-    tools: ['PyTorch', 'Hugging Face', 'LoRA'],
-  },
-  'cancer-mama': {
-    title: es ? 'Clasificación de cáncer de mama' : 'Breast cancer classification',
-    description: es ? 'Entrené un modelo de regresión logística con datos del conjunto Wisconsin Diagnostic. En la prueba identificó el 97,6 % de los tumores malignos.' : 'I trained a logistic regression model on the Wisconsin Diagnostic dataset. It identified 97.6% of malignant tumors in the test set.',
-  },
-  'enfermedad-cardiaca': {
-    title: es ? 'Predicción de enfermedad cardíaca' : 'Heart disease prediction',
-    description: es ? 'Ajusté el umbral de clasificación con validación cruzada. En la prueba, los falsos negativos bajaron de 10 a 4 y los falsos positivos subieron de 11 a 23.' : 'I tuned the classification threshold using cross-validation. In the test set, false negatives fell from 10 to 4 and false positives rose from 11 to 23.',
-  },
-  'servidor-mcp': {
-    title: es ? 'Servidor MCP con confirmación humana' : 'MCP server with human approval',
-    description: es ? 'Un agente propone transferencias simuladas. El servidor comprueba los datos y pide autorización antes de ejecutarlas.' : 'An agent proposes simulated transfers. The server checks the inputs and asks for approval before executing them.',
-    tools: ['Python', 'MCP SDK', 'pytest'],
-  },
-  'dashboard-equipos-medicos': {
-    title: es ? 'Análisis de costos de mantenimiento' : 'Maintenance cost analysis',
-    description: es ? 'Construí un pipeline para simular 2.000 equipos y analizar sus costos en Power BI. El 3,5 % de los equipos concentró el 51 % del gasto.' : 'I built a pipeline to simulate 2,000 devices and analyze their costs in Power BI. Just 3.5% of devices accounted for 51% of spending.',
-    tools: ['Python', 'Power BI', 'GitHub Actions'],
-  },
-};
 const entries = all.filter(item => home ? item.data.home : item.data.featured);
 ---
 {entries.map(item => {
   const { slug } = splitId(item.id);
   const { repo, report, figure, stack } = item.data;
-  const title = highlights[slug]?.title ?? item.data.title;
-  const description = highlights[slug]?.description ?? item.data.summary;
-  const tools = highlights[slug]?.tools ?? stack.slice(0, 3);
+  // Título, descripción y stack salen del .md de cada proyecto (un solo lugar para el texto).
+  const { title, summary: description } = item.data;
+  const tools = stack.slice(0, 3);
   const href = experienceHref(item);
   return <article>
     <div class="art">

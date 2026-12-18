@@ -1,10 +1,10 @@
 ---
 title: 'Now'
-updated: 2026-12-18
+updated: 2026-12-08
 ---
 
-- I’m looking for my first role as an AI/ML Engineer, since those are the fields that interest me most. I’m also comfortable working as a biomedical engineer.
+- **Looking for my first job** as an AI/ML Engineer, the areas that interest me most. That said, I can also work as a Biomedical Engineer without any problem.
 
-- I’m strengthening my foundations in machine learning and AI engineering.
+- **Strengthening my fundamentals in machine learning and AI engineering.**
 
-- I work on personal projects to put what I know into practice and keep learning.
+- **Building personal projects** to reinforce what I know and keep learning.

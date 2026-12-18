@@ -60,7 +60,7 @@ const nav: { key: RouteKey; label: string }[] = [
     <header class="site-header">
       <div class="container top">
         <a class="brand" href={url(lang, 'home')} aria-label={site.name + ' · ' + t('nav.home')}>LE<span>.</span></a>
-        <nav aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+        <nav aria-label={t('nav.label')}>
           <ul>
             {nav.map(item => (
               <li>

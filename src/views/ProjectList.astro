@@ -14,7 +14,7 @@ const rest = (await getProjects(lang)).filter(p => !p.data.featured);
   <div class="container page">
     <header class="page-head">
       <h1>{t('projects.title')}</h1>
-      <p>{lang==='es'?'Experimentos con modelos de lenguaje, agentes, aprendizaje automático y análisis de datos.':'Experiments with language models, agents, machine learning and data analysis.'}</p>
+      <p>{t('projects.intro')}</p>
     </header>
     <hr class="divider" />
     <Projects lang={lang} />

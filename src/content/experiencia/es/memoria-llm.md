@@ -7,6 +7,15 @@ status: terminado
 order: 1
 stack: ['Python', 'PyTorch', 'HuggingFace', 'LoRA / PEFT', 'LLM Evaluation', 'pandas', 'XGBoost']
 figure: '../../../assets/experiencia/udec.jpg'
+metrics:
+  - value: '0,37 → 0,88'
+    label: 'F1-macro (modelo base → ajustado)'
+  - value: '0,81'
+    label: 'Cohen’s κ en test'
+  - value: '< 10 GB'
+    label: 'VRAM para correrlo'
+  - value: '99,1 %'
+    label: 'justificaciones sin alucinación'
 privateRepo: true
 report: '/docs/memoria-lukas-estay.pdf'
 home: true
@@ -16,7 +25,9 @@ Memoria de título de Ingeniería Civil Biomédica (Universidad de Concepción, 
 
 ## El problema
 
-En una lista de espera quirúrgica, no todos los pacientes tienen el mismo riesgo de empeorar o morir mientras esperan. Priorizar bien exige estimar ese riesgo y, en salud, explicar por qué. Además, los datos clínicos son sensibles, así que un modelo que corra localmente, sin enviar datos a una API externa, tiene una ventaja práctica clara.
+En una lista de espera quirúrgica, no todos los pacientes tienen el mismo riesgo de empeorar o morir mientras esperan. Priorizar bien exige estimar ese riesgo y, en salud, **explicar por qué**: un clínico no va a confiar en una etiqueta sin razones. Además, los datos clínicos son sensibles, así que un modelo que **corra localmente**, sin enviar datos a una API externa, tiene una ventaja práctica clara.
+
+La pregunta fue: ¿puede un LLM pequeño, ajustado en hardware de consumo, clasificar el riesgo y justificarlo mejor que modelos mucho más grandes?
 
 ## Qué hice
 
@@ -40,10 +51,10 @@ En una lista de espera quirúrgica, no todos los pacientes tienen el mismo riesg
 - Según el juez, el 99,1 % de sus justificaciones no tiene alucinaciones, la tasa más alta de todas las configuraciones evaluadas.
 - Corre localmente con menos de 10 GB de VRAM.
 
-## Qué aprendí
+## Lo que aprendí al revisarlo con honestidad
 
-- Un XGBoost sobre las mismas variables (con Optuna) llega a 0,899 de F1-macro, algo más que el LLM, pero no explica nada. El aporte del LLM no es solo clasificar, sino **clasificar y justificar** con un rendimiento comparable.
-- En una ablación le quité al modelo partes de su propio razonamiento antes de pedirle la clase: con las 8 secciones de evaluación, el F1-macro es 0,877; sin ninguna, cae a 0,665. La clasificación depende de lo que razona.
+- **Un clasificador clásico es una buena vara.** Un XGBoost sobre las mismas variables (con Optuna) llega a 0,899 de F1-macro, algo más que el LLM, pero no explica nada. El aporte del LLM no es solo clasificar, sino **clasificar y justificar** con un rendimiento comparable.
+- **El razonamiento no es decorativo.** En una ablación le quité al modelo partes de su propio razonamiento antes de pedirle la clase: con las 8 secciones de evaluación, el F1-macro es 0,877; sin ninguna, cae a 0,665. La clasificación depende de lo que razona.
 
 ## Limitaciones
 

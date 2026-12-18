@@ -9,6 +9,8 @@ stack: ['Python', 'Excel', 'Google Apps Script']
 figure: '../../../assets/experiencia/hospital.jpg'
 ---
 
+Professional internship at the Medical Equipment Unit of Hospital Penco-Lirquén (Chile), from December 2025 to February 2026.
+
 ## Maintenance cost report
 
 Using Python and Excel, I broke down maintenance costs by clinical service and work orders by month. The report was a direct input to the hospital's **accreditation process**.
@@ -16,3 +18,5 @@ Using Python and Excel, I broke down maintenance costs by clinical service and w
 ## QR-code traceability
 
 I built a prototype QR-code system connected to a viewer made with Google Apps Script. Scanning the code on a device shows its information, which makes it easier to identify and track equipment on site.
+
+There is no public repository for this work.
