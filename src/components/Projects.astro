@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import RepoLink from './RepoLink.astro';
 import ProjectArt from './ProjectArt.astro';
+import ProjectCategory from './ProjectCategory.astro';
 import { experienceHref, getProjects, getExperience } from '../lib/content';
 import { splitId, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; section?: "experience" | "projects"; home?: boolean }
@@ -36,10 +37,7 @@ const entries = all.filter(item => home ? item.data.home : item.data.featured);
 ---
 {entries.map(item => {
   const { slug } = splitId(item.id);
-  const { repo, report, figure, stack, category } = item.data;
-  const label = category?.split(' · ')
-    .map(part => part === 'LLMs' ? part : part.toLocaleUpperCase(lang))
-    .join(' · ');
+  const { repo, report, figure, stack } = item.data;
   const title = highlights[slug]?.title ?? item.data.title;
   const description = highlights[slug]?.description ?? item.data.summary;
   const tools = highlights[slug]?.tools ?? stack.slice(0, 3);
@@ -53,7 +51,7 @@ const entries = all.filter(item => home ? item.data.home : item.data.featured);
           : figure && <Image class="diagram" src={figure} alt="" />}
     </div>
     <div>
-      {home && label && <div class="eyebrow category">{label}</div>}
+      <ProjectCategory project={item} {lang} />
       <h3>{href ? <a href={href}>{title}</a> : title}</h3>
       <p>{description}</p>
       <div class="links">
@@ -69,9 +67,7 @@ const entries = all.filter(item => home ? item.data.home : item.data.featured);
   .art :global(img) {display:block;width:100%;border-radius:7px}
   .art :global(.campus) {filter:grayscale(1)}
   :global([data-theme=dark]) .art :global(.diagram) {filter:invert(.94) hue-rotate(180deg) saturate(.8)}
-  .category {margin-bottom:7px;text-transform:none;letter-spacing:.065em}
-  .category + h3 {text-wrap:balance}
-  h3 {margin:0;font-size:clamp(1.18rem,2.3vw,1.43rem);font-weight:570;letter-spacing:-.037em;line-height:1.28}
+  h3 {margin:0;font-size:clamp(1.18rem,2.3vw,1.43rem);font-weight:570;letter-spacing:-.037em;line-height:1.28;text-wrap:balance}
   h3 a {color:var(--text);text-decoration:none}
   h3 a::after {content:'';position:absolute;inset:0}
   h3 a:hover {color:var(--accent)}
