@@ -32,7 +32,7 @@ const current = (await getReadings()).filter(({ data }) => data.status === 'actu
         <h2 id="experience-heading">{t('home.experience.title')}</h2>
         <a href={url(lang,'experience')} aria-label={t('home.experience.title') + ' · ' + t('home.more')}>{t('home.more')}</a>
       </div>
-      <Projects lang={lang} section="experience" />
+      <Projects lang={lang} section="experience" home />
     </section>
     <section class="block" id="proyectos" aria-labelledby="projects-heading">
       <div class="heading">
