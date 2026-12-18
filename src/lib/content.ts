@@ -2,6 +2,7 @@
 // Las páginas las usan en vez de llamar a getCollection() directamente.
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { splitId, url, type Lang } from '../i18n/ui';
+import { experienceDetailsEnabled } from './features.mjs';
 
 export type PortfolioEntry = CollectionEntry<'proyectos' | 'experiencia'>;
 
@@ -16,6 +17,7 @@ export const getProjects = (lang: Lang) => getEntries(lang, 'proyectos');
 export const getExperience = (lang: Lang) => getEntries(lang, 'experiencia');
 
 export async function getExperiencePaths(lang: Lang) {
+  if (!experienceDetailsEnabled) return [];
   const entries = await getExperience(lang);
   return entries.map((entry) => ({
     params: { slug: splitId(entry.id).slug },
@@ -24,7 +26,7 @@ export async function getExperiencePaths(lang: Lang) {
 }
 
 export function experienceHref(entry: PortfolioEntry) {
-  if (entry.collection !== 'experiencia') return undefined;
+  if (!experienceDetailsEnabled || entry.collection !== 'experiencia') return undefined;
   const { lang, slug } = splitId(entry.id);
   return url(lang, 'experience', slug);
 }

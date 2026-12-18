@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { experienceDetailsEnabled } from './src/lib/features.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -12,12 +13,12 @@ export default defineConfig({
   compressHTML: true,
 
   // Mantener los enlaces compartidos antes de separar Experiencia de Proyectos.
-  redirects: {
+  redirects: experienceDetailsEnabled ? {
     '/proyectos/memoria-llm': '/experiencia/memoria-llm/',
     '/proyectos/practica-hospital': '/experiencia/practica-hospital/',
     '/en/projects/memoria-llm': '/en/experience/memoria-llm/',
     '/en/projects/practica-hospital': '/en/experience/practica-hospital/',
-  },
+  } : {},
 
   i18n: {
     defaultLocale: 'es', // español en la raíz: /proyectos/

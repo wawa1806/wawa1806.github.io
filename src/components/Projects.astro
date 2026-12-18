@@ -45,7 +45,7 @@ const entries = all.filter(item => home ? item.data.home : item.data.featured);
   const href = experienceHref(item);
   return <article>
     <div class="art">
-      {href && figure
+      {item.collection === 'experiencia' && figure
         ? <Image class="campus" src={figure} alt="" width={320} height={200} />
         : slug === 'servidor-mcp' || slug === 'dashboard-equipos-medicos'
           ? <ProjectArt slug={slug} />
