@@ -16,10 +16,6 @@ const steps = (n:number) => Array.from({length:n}, (_,i)=>i);
       <path d="M-52 -21v42m104 -42v42" stroke-dasharray="2 3"/>
       {[-52,52].map(x=><circle cx={x} cy="0" r="2.8" fill="currentColor"/>)}
     </g>
-  ) : slug === 'memoria-llm' ? (
-    <g transform="translate(90 60) rotate(-26)">
-      {steps(34).map(i=><ellipse rx="60" ry="21" transform={`rotate(${i*3.35}) scale(${1-i*.009} 1)`} />)}
-    </g>
   ) : (
     <g transform="translate(90 60)">
       {steps(24).map(i=><path d={`M-67 ${-24+i*2}C-11 ${-24+i*2} -20 ${Math.cos(i*.28)*94} 15 ${Math.cos(i*.28)*36}S43 ${-30+i*2.55} 67 ${-30+i*2.55}`}/>)}

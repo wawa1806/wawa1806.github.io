@@ -23,8 +23,12 @@ export async function getExperiencePaths(lang: Lang) {
   }));
 }
 
-export function entryHref(entry: PortfolioEntry) {
-  if (entry.collection === 'proyectos') return entry.data.repo;
+export function isProjectHighlight(entry: PortfolioEntry) {
+  return ['servidor-mcp', 'dashboard-equipos-medicos'].includes(splitId(entry.id).slug);
+}
+
+export function experienceHref(entry: PortfolioEntry) {
+  if (entry.collection !== 'experiencia') return undefined;
   const { lang, slug } = splitId(entry.id);
   return url(lang, 'experience', slug);
 }

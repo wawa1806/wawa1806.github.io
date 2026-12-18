@@ -39,7 +39,7 @@ const current = (await getReadings()).filter(({ data }) => data.status === 'actu
         <h2 id="projects-heading">{t('home.projects.title')}</h2>
         <a href={url(lang,'projects')} aria-label={t('home.projects.title') + ' · ' + t('home.more')}>{t('home.more')}</a>
       </div>
-      <Projects lang={lang} section="projects" />
+      <Projects lang={lang} section="projects" home />
     </section>
     <section class="block" id="ahora" aria-labelledby="now-heading">
       <div class="heading">
@@ -91,6 +91,7 @@ const current = (await getReadings()).filter(({ data }) => data.status === 'actu
   }
   .role {
     font-size: clamp(1.3rem,2vw,1.6rem);
+    text-wrap: balance;
     font-weight: 530;
     letter-spacing: -.04em;
     margin: 0;
@@ -139,7 +140,7 @@ const current = (await getReadings()).filter(({ data }) => data.status === 'actu
     .summary { grid-column: 1/-1; margin: 19px 0 }
     .intro img { grid-row: 1; max-width: 132px }
     h1 { font-size: clamp(2.125rem,10vw,3.6rem); margin-bottom: 8px }
-    .role { font-size: 1.2rem }
+    .role { font-size: clamp(1rem, 4.5vw, 1.2rem) }
     .heading { padding-block: 22px 18px }
     h2 { font-size: clamp(1.32rem,5.7vw,1.95rem) }
     .heading a { font-size: .86rem }

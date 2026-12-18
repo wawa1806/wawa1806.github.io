@@ -2,13 +2,13 @@
 import Projects from '../components/Projects.astro';
 import Base from '../layouts/Base.astro';
 import ProjectRow from '../components/ProjectRow.astro';
-import { useTranslations, splitId, type Lang } from '../i18n/ui';
-import { getProjects } from '../lib/content';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { getProjects, isProjectHighlight } from '../lib/content';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const rest = (await getProjects(lang)).filter(p=>!['servidor-mcp','dashboard-equipos-medicos'].includes(splitId(p.id).slug));
+const rest = (await getProjects(lang)).filter(p => !isProjectHighlight(p));
 ---
 <Base lang={lang} route="projects" title={t('projects.title')}>
   <div class="container page">
