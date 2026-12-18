@@ -19,7 +19,7 @@ const current = (await getReadings()).filter(({ data }) => data.status === 'actu
         <p class="role">{t('home.role')}</p>
       </div>
       <img src={photo.src} width="300" height="376" alt={site.name} fetchpriority="high" />
-      <p class="summary">{t('home.intro')}</p>
+      <p class="summary">{t('home.hello') + '\n' + t('home.intro')}</p>
       <a class="btn btn-primary" href={`mailto:${site.email}`}>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
           <rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>
@@ -102,7 +102,8 @@ const current = (await getReadings()).filter(({ data }) => data.status === 'actu
     font-size: clamp(1.07rem,1.44vw,1.17rem);
     letter-spacing: -.016em;
     color: var(--muted);
-    max-width: 32rem;
+    max-width: 40rem;
+    white-space: pre-line;
     margin: 17px 0 26px;
     text-wrap: pretty;
   }

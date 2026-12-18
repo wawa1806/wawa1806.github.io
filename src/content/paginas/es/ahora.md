@@ -1,6 +1,6 @@
 ---
 title: 'Ahora'
-updated: 2026-12-08
+updated: 2026-12-18
 ---
 
 Busco mi primera oportunidad como **AI/ML Engineer**. Me interesan el entrenamiento y la evaluación de modelos, las aplicaciones con agentes y la ingeniería de datos.

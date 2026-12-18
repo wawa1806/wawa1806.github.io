@@ -7,15 +7,6 @@ status: terminado
 order: 1
 stack: ['Python', 'PyTorch', 'HuggingFace', 'LoRA / PEFT', 'LLM Evaluation', 'pandas', 'XGBoost']
 figure: '../../../assets/experiencia/udec.jpg'
-metrics:
-  - value: '0.37 → 0.88'
-    label: 'Macro-F1 (base → fine-tuned)'
-  - value: '0.81'
-    label: 'Cohen’s κ on test'
-  - value: '< 10 GB'
-    label: 'VRAM to run it'
-  - value: '99.1%'
-    label: 'justifications without hallucinations'
 privateRepo: true
 report: '/docs/memoria-lukas-estay.pdf'
 home: true
@@ -25,9 +16,7 @@ Undergraduate thesis in Biomedical Engineering (Universidad de Concepción, Chil
 
 ## The problem
 
-On a surgical waiting list, not every patient has the same risk of getting worse or dying while they wait. Prioritizing well requires estimating that risk and, in healthcare, **explaining why**: a clinician won't trust a label without reasons. Clinical data is also sensitive, so a model that **runs locally**, without sending data to an external API, has a clear practical advantage.
-
-The question was: can a small LLM, fine-tuned on consumer hardware, classify the risk and justify it better than much larger models?
+On a surgical waiting list, not every patient has the same risk of getting worse or dying while they wait. Prioritizing well requires estimating that risk and, in healthcare, explaining why. Clinical data is also sensitive, so a model that runs locally, without sending data to an external API, has a clear practical advantage.
 
 ## What I did
 
@@ -51,10 +40,10 @@ The question was: can a small LLM, fine-tuned on consumer hardware, classify the
 - According to the judge, 99.1% of its justifications contain no hallucinations, the highest rate of all evaluated setups.
 - It runs locally with less than 10 GB of VRAM.
 
-## What I learned by looking at it honestly
+## What I learned
 
-- **A classic classifier is a good yardstick.** An XGBoost model on the same variables (tuned with Optuna) reaches 0.899 macro-F1, slightly above the LLM, but it explains nothing. The LLM's value is not just classifying, but **classifying and justifying** with comparable performance.
-- **The reasoning is not decorative.** In an ablation I removed parts of the model's own reasoning before asking for the class: with all 8 assessment sections, macro-F1 is 0.877; with none, it drops to 0.665. The classification depends on what it reasons.
+- An XGBoost model on the same variables (tuned with Optuna) reaches 0.899 macro-F1, slightly above the LLM, but it explains nothing. The LLM's value is not just classifying, but **classifying and justifying** with comparable performance.
+- In an ablation I removed parts of the model's own reasoning before asking for the class: with all 8 assessment sections, macro-F1 is 0.877; with none, it drops to 0.665. The classification depends on what it reasons.
 
 ## Limitations
 

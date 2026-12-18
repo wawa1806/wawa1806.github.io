@@ -23,10 +23,6 @@ export async function getExperiencePaths(lang: Lang) {
   }));
 }
 
-export function isProjectHighlight(entry: PortfolioEntry) {
-  return ['servidor-mcp', 'dashboard-equipos-medicos'].includes(splitId(entry.id).slug);
-}
-
 export function experienceHref(entry: PortfolioEntry) {
   if (entry.collection !== 'experiencia') return undefined;
   const { lang, slug } = splitId(entry.id);
@@ -48,4 +44,24 @@ export async function getPage(lang: Lang, name: 'sobre-mi' | 'ahora') {
   const page = await getEntry('paginas', `${lang}/${name}`);
   if (!page) throw new Error(`Falta src/content/paginas/${lang}/${name}.md`);
   return page;
+}
+
+// En Sobre mí se añaden las nuevas participaciones al final de la lista.
+export async function getRecentEvents(lang: Lang) {
+  const about = await getPage(lang, 'sobre-mi');
+  const heading = lang === 'es' ? 'Participación' : 'Involvement';
+  const lines = (about.body ?? '').split(/\r?\n/);
+  const start = lines.findIndex(line => line.trim() === '## ' + heading);
+  if (start < 0) throw new Error('Falta la sección ' + heading + ' en ' + about.id);
+
+  const events = [];
+  for (const line of lines.slice(start + 1)) {
+    if (/^#{1,2}\s/.test(line)) break;
+    const item = line.match(/^\s*[-*+]\s+(.+?)(?:\s+\(([^()]+)\))?\s*$/);
+    if (item) events.push({ name: item[1], institution: item[2] });
+  }
+  return {
+    recent: events.slice(-3).reverse(),
+    allHref: url(lang, 'about') + '#' + heading.toLowerCase(),
+  };
 }

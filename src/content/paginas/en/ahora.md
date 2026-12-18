@@ -1,6 +1,6 @@
 ---
 title: 'Now'
-updated: 2026-12-08
+updated: 2026-12-18
 ---
 
 I'm looking for my first role as an **AI/ML Engineer**. I'm interested in model training and evaluation, AI agents and data engineering.

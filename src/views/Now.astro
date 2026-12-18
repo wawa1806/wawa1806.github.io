@@ -1,11 +1,11 @@
 ---
-// Ahora: texto libre + proyectos en curso + lecturas y cursos.
+// Ahora: texto libre, participaciones recientes, proyectos en curso y lecturas.
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import ReadingCover from '../components/ReadingCover.astro';
 import { formatDate, useTranslations, type Lang } from '../i18n/ui';
-import { getPage, getProjects, getReadings } from '../lib/content';
+import { getPage, getProjects, getReadings, getRecentEvents } from '../lib/content';
 
 interface Props {
   lang: Lang;
@@ -15,6 +15,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const page = await getPage(lang, 'ahora');
 const { Content } = await render(page);
+const { recent, allHref } = await getRecentEvents(lang);
 const ongoing = (await getProjects(lang)).filter((p) => p.data.status === 'en-curso');
 const readings = await getReadings();
 ---
@@ -30,6 +31,23 @@ const readings = await getReadings();
     <div class="prose">
       <Content />
     </div>
+
+    {recent.length > 0 && (
+      <section aria-labelledby="recent-events">
+        <div class="events-head">
+          <h2 class="eyebrow" id="recent-events">{t('now.recent')}</h2>
+          <a href={allHref}>{t('now.all')}</a>
+        </div>
+        <ul class="events">
+          {recent.map(({ name, institution }) => (
+            <li>
+              <span>{name}</span>
+              {institution && <span class="institution">{institution}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     {
       ongoing.length > 0 && (
@@ -67,6 +85,36 @@ const readings = await getReadings();
 </Base>
 
 <style>
+  .events-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    margin: 3rem 0 .75rem;
+  }
+  .events-head h2 { font-weight: 400 }
+  .events-head a { font-size: .91rem; text-decoration: none; font-weight: 520 }
+  .events-head a:hover { text-decoration: underline }
+  .events { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border) }
+  .events li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .25rem 1.5rem;
+    align-items: baseline;
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.07rem;
+    font-weight: 540;
+    letter-spacing: -.018em;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .institution { font-size: .92rem; font-weight: 400; color: var(--muted); letter-spacing: 0 }
+  @media (max-width: 760px) {
+    .events li { grid-template-columns: 1fr }
+  }
+
   .list-title {
     margin: 3rem 0 0.75rem;
     font-weight: 400;

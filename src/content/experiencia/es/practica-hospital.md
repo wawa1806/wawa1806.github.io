@@ -9,8 +9,6 @@ stack: ['Python', 'Excel', 'Google Apps Script']
 figure: '../../../assets/experiencia/hospital.jpg'
 ---
 
-Práctica profesional en la Unidad de Equipos Médicos del Hospital Penco-Lirquén, entre diciembre de 2025 y febrero de 2026.
-
 ## Reporte de costos de mantenimiento
 
 Con Python y Excel desglosé los costos de mantenimiento por servicio clínico y las órdenes de trabajo por mes. El reporte fue un insumo directo para el **proceso de acreditación** del hospital.
@@ -18,5 +16,3 @@ Con Python y Excel desglosé los costos de mantenimiento por servicio clínico y
 ## Trazabilidad con códigos QR
 
 Desarrollé el prototipo de un sistema de códigos QR conectado a un visor hecho con Google Apps Script. Al escanear el código pegado en un equipo, se ve su información, lo que facilita identificarlo y seguirlo en terreno.
-
-No hay un repositorio público de este trabajo.

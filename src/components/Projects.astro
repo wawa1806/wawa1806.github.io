@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import RepoLink from './RepoLink.astro';
 import ProjectArt from './ProjectArt.astro';
-import { experienceHref, isProjectHighlight, getProjects, getExperience } from '../lib/content';
+import { experienceHref, getProjects, getExperience } from '../lib/content';
 import { splitId, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; section?: "experience" | "projects"; home?: boolean }
 const { lang, section = 'projects', home = false } = Astro.props;
@@ -32,7 +32,7 @@ const highlights: Record<string, {title?: string; description: string; tools?: s
     tools: ['Python', 'Power BI', 'GitHub Actions'],
   },
 };
-const entries = all.filter(item => home ? item.data.home : isProjectHighlight(item));
+const entries = all.filter(item => home ? item.data.home : item.data.featured);
 ---
 {entries.map(item => {
   const { slug } = splitId(item.id);
@@ -48,7 +48,7 @@ const entries = all.filter(item => home ? item.data.home : isProjectHighlight(it
     <div class="art">
       {href && figure
         ? <Image class="campus" src={figure} alt="" width={320} height={200} />
-        : isProjectHighlight(item)
+        : slug === 'servidor-mcp' || slug === 'dashboard-equipos-medicos'
           ? <ProjectArt slug={slug} />
           : figure && <Image class="diagram" src={figure} alt="" />}
     </div>
